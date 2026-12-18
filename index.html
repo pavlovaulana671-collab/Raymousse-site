@@ -45,7 +45,7 @@
             --text-main: #1E1416;
             --text-muted: #6E5A5E;
             --border-laduree: rgba(197, 160, 101, 0.35);
-            --base-font-size: 17px;
+            --base-font-size: 16px;
         }
 
         html {
@@ -53,9 +53,13 @@
             scroll-behavior: smooth;
         }
 
-        html.font-normal-mode { --base-font-size: 17px; }
-        html.font-large-mode { --base-font-size: 19.5px; }
-        html.font-xlarge-mode { --base-font-size: 22px; }
+        @media (min-width: 640px) {
+            :root { --base-font-size: 17px; }
+        }
+
+        html.font-normal-mode { --base-font-size: 16px; }
+        html.font-large-mode { --base-font-size: 18.5px; }
+        html.font-xlarge-mode { --base-font-size: 21px; }
 
         body.brightness-dark { filter: brightness(0.84); }
 
@@ -86,7 +90,6 @@
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        /* Стили блока предоплаты */
         .payment-box {
             margin-top: 10px;
             padding: 12px;
@@ -109,9 +112,7 @@
             cursor: pointer;
             transition: all 0.2s ease;
         }
-        .payment-option input {
-            accent-color: #2b1b1e;
-        }
+        .payment-option input { accent-color: #2b1b1e; }
         .payment-option:has(input:checked) {
             border-color: #2b1b1e;
             background: #efe5d6;
@@ -122,73 +123,73 @@
 <body class="antialiased selection:bg-rayrose selection:text-raywine">
 
     <!-- ================= TOAST ================= -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-28 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-raywine text-raycream px-5 py-3.5 rounded-2xl shadow-2xl border border-raygold/50 flex items-center space-x-3 text-sm sm:text-base">
+    <div id="toast" class="fixed bottom-4 right-4 z-50 transform translate-y-28 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-raywine text-raycream px-4 py-2.5 sm:px-5 sm:py-3.5 rounded-2xl shadow-2xl border border-raygold/50 flex items-center space-x-2.5 text-xs sm:text-base">
             <i class="fa-solid fa-sparkles text-raygold"></i>
             <span id="toast-text">Готово</span>
         </div>
     </div>
 
     <!-- ================= ПОИСК ================= -->
-    <div id="search-overlay" class="fixed inset-0 z-50 bg-raywine/80 backdrop-blur-sm hidden items-start justify-center pt-24 px-4">
-        <div class="surface-card w-full max-w-2xl rounded-2xl p-6 shadow-2xl border border-raygold/50">
+    <div id="search-overlay" class="fixed inset-0 z-50 bg-raywine/80 backdrop-blur-sm hidden items-start justify-center pt-20 sm:pt-24 px-3 sm:px-4">
+        <div class="surface-card w-full max-w-2xl rounded-2xl p-4 sm:p-6 shadow-2xl border border-raygold/50">
             <div class="flex items-center justify-between border-b laduree-frame pb-3 mb-4">
                 <div class="flex items-center space-x-3 w-full">
                     <i class="fa-solid fa-magnifying-glass text-raygold"></i>
-                    <input id="search-input" type="text" oninput="handleSearch(this.value)" placeholder="Поиск: муссовый торт, макаронс, тарт, рулет, НГ 2026..." class="w-full bg-transparent text-theme-main focus:outline-none text-base">
+                    <input id="search-input" type="text" oninput="handleSearch(this.value)" placeholder="Поиск: торт, макаронс, тарт..." class="w-full bg-transparent text-theme-main focus:outline-none text-sm sm:text-base">
                 </div>
                 <button type="button" onclick="toggleSearchOverlay()" class="text-theme-muted hover:text-theme-main ml-3">
                     <i class="fa-solid fa-xmark text-xl"></i>
                 </button>
             </div>
-            <div id="search-results" class="max-h-80 overflow-y-auto space-y-2 text-sm"></div>
+            <div id="search-results" class="max-h-72 overflow-y-auto space-y-2 text-sm"></div>
         </div>
     </div>
 
     <!-- ================= МОДАЛЬНОЕ ОКНО НАСТРОЕК ДОСТУПНОСТИ ================= -->
     <div id="accessibility-modal" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs hidden items-center justify-center p-4">
-        <div class="bg-white text-[#102336] w-full max-w-[460px] rounded-[28px] p-6 sm:p-7 shadow-2xl relative">
-            <div class="flex items-center justify-between mb-6">
-                <h2 class="text-[22px] font-bold text-[#102336] tracking-tight">Настройки доступности</h2>
+        <div class="bg-white text-[#102336] w-full max-w-[460px] rounded-[28px] p-5 sm:p-7 shadow-2xl relative">
+            <div class="flex items-center justify-between mb-5">
+                <h2 class="text-[20px] sm:text-[22px] font-bold text-[#102336] tracking-tight">Настройки доступности</h2>
                 <button type="button" onclick="closeAccessibilityModal()" aria-label="Закрыть настройки" class="w-9 h-9 rounded-full bg-[#F2F4F7] hover:bg-[#E4E7EC] text-[#102336] flex items-center justify-center transition-colors">
                     <i class="fa-solid fa-xmark text-base"></i>
                 </button>
             </div>
 
-            <div class="mb-6">
-                <div class="text-[15px] font-medium text-[#102336] mb-3">Размер шрифта</div>
-                <div class="grid grid-cols-3 gap-3">
-                    <button type="button" onclick="setFontSizeMode('normal')" class="py-3.5 px-3 rounded-2xl bg-[#F7F8FA] hover:bg-[#ECEFF4] text-[#102336] font-medium text-sm transition-all">Обычный</button>
-                    <button type="button" onclick="setFontSizeMode('large')" class="py-3.5 px-3 rounded-2xl bg-[#F7F8FA] hover:bg-[#ECEFF4] text-[#102336] font-medium text-base transition-all">Крупный</button>
-                    <button type="button" onclick="setFontSizeMode('xlarge')" class="py-3.5 px-3 rounded-2xl bg-[#F7F8FA] hover:bg-[#ECEFF4] text-[#102336] font-semibold text-lg transition-all">Очень крупный</button>
+            <div class="mb-5">
+                <div class="text-[14px] font-medium text-[#102336] mb-2.5">Размер шрифта</div>
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" onclick="setFontSizeMode('normal')" class="py-3 px-2 rounded-2xl bg-[#F7F8FA] hover:bg-[#ECEFF4] text-[#102336] font-medium text-xs sm:text-sm transition-all">Обычный</button>
+                    <button type="button" onclick="setFontSizeMode('large')" class="py-3 px-2 rounded-2xl bg-[#F7F8FA] hover:bg-[#ECEFF4] text-[#102336] font-medium text-sm transition-all">Крупный</button>
+                    <button type="button" onclick="setFontSizeMode('xlarge')" class="py-3 px-2 rounded-2xl bg-[#F7F8FA] hover:bg-[#ECEFF4] text-[#102336] font-semibold text-sm sm:text-base transition-all">Очень крупный</button>
                 </div>
             </div>
 
-            <div class="mb-6">
-                <div class="text-[15px] font-medium text-[#102336] mb-3">Яркость экрана</div>
-                <div class="grid grid-cols-2 gap-3">
-                    <button id="btn-bright-light" type="button" onclick="setBrightnessMode('light')" class="flex items-center justify-center space-x-2 py-3.5 px-4 rounded-2xl bg-[#102336] text-white font-medium text-sm transition-all">
-                        <i class="fa-regular fa-sun text-base"></i>
+            <div class="mb-5">
+                <div class="text-[14px] font-medium text-[#102336] mb-2.5">Яркость экрана</div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button id="btn-bright-light" type="button" onclick="setBrightnessMode('light')" class="flex items-center justify-center space-x-2 py-3 px-3 rounded-2xl bg-[#102336] text-white font-medium text-xs sm:text-sm transition-all">
+                        <i class="fa-regular fa-sun"></i>
                         <span>Светлый</span>
                     </button>
-                    <button id="btn-bright-dark" type="button" onclick="setBrightnessMode('dark')" class="flex items-center justify-center space-x-2 py-3.5 px-4 rounded-2xl bg-[#F7F8FA] hover:bg-[#ECEFF4] text-[#102336] font-medium text-sm transition-all">
-                        <i class="fa-regular fa-moon text-base"></i>
+                    <button id="btn-bright-dark" type="button" onclick="setBrightnessMode('dark')" class="flex items-center justify-center space-x-2 py-3 px-3 rounded-2xl bg-[#F7F8FA] hover:bg-[#ECEFF4] text-[#102336] font-medium text-xs sm:text-sm transition-all">
+                        <i class="fa-regular fa-moon"></i>
                         <span>Тёмный</span>
                     </button>
                 </div>
             </div>
 
-            <div class="mb-7">
-                <button type="button" onclick="toggleHighContrast()" class="w-full py-3.5 px-4 rounded-2xl bg-[#F7F8FA] hover:bg-[#ECEFF4] text-[#102336] font-medium text-[15px] transition-all text-center">
+            <div class="mb-6">
+                <button type="button" onclick="toggleHighContrast()" class="w-full py-3 px-4 rounded-2xl bg-[#F7F8FA] hover:bg-[#ECEFF4] text-[#102336] font-medium text-sm transition-all text-center">
                     Высокая контрастность
                 </button>
             </div>
 
-            <div class="pt-5 border-t border-[#EAECF0] flex items-center justify-between">
-                <button type="button" onclick="resetAccessibility()" class="text-[15px] font-medium text-[#667085] hover:text-[#102336] transition-colors">
-                    Сбросить настройки
+            <div class="pt-4 border-t border-[#EAECF0] flex items-center justify-between gap-2">
+                <button type="button" onclick="resetAccessibility()" class="text-xs sm:text-sm font-medium text-[#667085] hover:text-[#102336] transition-colors">
+                    Сбросить
                 </button>
-                <button type="button" onclick="closeAccessibilityModal()" class="py-3 px-7 rounded-2xl bg-[#102336] hover:bg-[#193552] text-white font-semibold text-[15px] transition-colors">
+                <button type="button" onclick="closeAccessibilityModal()" class="py-2.5 px-6 rounded-2xl bg-[#102336] hover:bg-[#193552] text-white font-semibold text-xs sm:text-sm transition-colors">
                     Готово
                 </button>
             </div>
@@ -196,22 +197,22 @@
     </div>
 
     <!-- ================= HERO ================= -->
-    <section id="hero-section" class="relative w-full min-h-[92vh] pt-20 flex flex-col justify-between overflow-hidden bg-raywine">
+    <section id="hero-section" class="relative w-full min-h-[84vh] sm:min-h-[92vh] pt-16 sm:pt-20 flex flex-col justify-between overflow-hidden bg-raywine">
         <img src="img/macarons.jpg" alt="Макаронс и десерты RAYMOUSSE" class="absolute inset-0 w-full h-full object-cover object-center">
         <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-[#241216]/65 to-[#1A0D10]/85"></div>
 
         <!-- ================= ЗАКРЕПЛЁННАЯ ШАПКА ================= -->
         <header id="main-header" class="fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 bg-raywine/90 backdrop-blur-md border-b border-white/15">
-            <div class="w-full px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between relative">
+            <div class="w-full px-3 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between gap-2 relative">
 
-                <div class="flex items-center space-x-3 sm:space-x-4 relative">
+                <div class="flex items-center relative shrink-0">
                     <button id="menu-btn" type="button" onclick="toggleSimpleMenu(event)"
-                        class="inline-flex items-center space-x-2.5 px-4 py-2 rounded-full bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white text-sm transition-colors">
-                        <i class="fa-solid fa-bars text-xs"></i>
+                        class="inline-flex items-center space-x-1.5 sm:space-x-2.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm transition-colors">
+                        <i class="fa-solid fa-bars text-[11px] sm:text-xs"></i>
                         <span class="tracking-wide">Меню</span>
                     </button>
 
-                    <div id="simple-menu-popover" class="hidden absolute left-0 top-14 w-64 rounded-2xl surface-card shadow-2xl border laduree-frame p-2 z-50">
+                    <div id="simple-menu-popover" class="hidden absolute left-0 top-12 sm:top-14 w-60 rounded-2xl surface-card shadow-2xl border laduree-frame p-2 z-50">
                         <a href="#about-section" onclick="closeSimpleMenu()" class="block px-4 py-2.5 rounded-xl text-sm text-theme-main hover:bg-raycream2/60 transition-colors">О нас</a>
                         <a href="#catalog-section" onclick="closeSimpleMenu()" class="block px-4 py-2.5 rounded-xl text-sm text-theme-main hover:bg-raycream2/60 transition-colors">Каталог десертов</a>
                         <a href="#box-builder-section" onclick="closeSimpleMenu()" class="block px-4 py-2.5 rounded-xl text-sm text-theme-main hover:bg-raycream2/60 transition-colors">Собери свой бокс</a>
@@ -220,48 +221,48 @@
                     </div>
                 </div>
 
-                <a href="#hero-section" class="font-editorial text-2xl sm:text-3xl tracking-[0.22em] text-white font-normal uppercase drop-shadow-sm">
+                <a href="#hero-section" class="font-editorial text-base sm:text-3xl tracking-[0.12em] sm:tracking-[0.22em] text-white font-normal uppercase drop-shadow-sm truncate">
                     RAYMOUSSE
                 </a>
 
-                <div class="flex items-center space-x-2.5 sm:space-x-3">
+                <div class="flex items-center space-x-1.5 sm:space-x-3 shrink-0">
                     <button type="button" onclick="toggleSearchOverlay()" title="Поиск по каталогу" aria-label="Поиск по каталогу"
-                        class="w-10 h-10 rounded-full bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white flex items-center justify-center transition-colors">
-                        <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                        class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-magnifying-glass text-xs sm:text-sm"></i>
                     </button>
 
                     <div id="auth-header-btn"></div>
 
                     <button type="button" onclick="openCart()" title="Корзина" aria-label="Корзина"
-                        class="relative w-10 h-10 rounded-full bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white flex items-center justify-center transition-colors">
-                        <i class="fa-solid fa-bag-shopping text-sm"></i>
-                        <span id="cart-badge" class="hidden absolute -top-1.5 -right-1.5 bg-rayrose text-raywine text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                        class="relative w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-bag-shopping text-xs sm:text-sm"></i>
+                        <span id="cart-badge" class="hidden absolute -top-1 -right-1 bg-rayrose text-raywine text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
                     </button>
                 </div>
             </div>
         </header>
 
-        <div class="relative z-20 flex-grow flex flex-col justify-center px-6 sm:px-10 lg:px-16 py-12">
-            <div class="max-w-4xl space-y-6">
-                <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[11px] sm:text-xs uppercase tracking-[0.2em] text-white/90">
+        <div class="relative z-20 flex-grow flex flex-col justify-center px-4 sm:px-10 lg:px-16 py-10 sm:py-12">
+            <div class="max-w-4xl space-y-4 sm:space-y-6">
+                <div class="inline-flex items-center px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[10px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.2em] text-white/90">
                     ОСНОВАНА В 2025 ГОДУ • ПРЯМИКОМ ИЗ ПЕЧИ
                 </div>
 
-                <h1 class="font-editorial italic text-4xl sm:text-6xl lg:text-[66px] text-white font-normal leading-[1.08] tracking-wide drop-shadow-md">
+                <h1 class="font-editorial italic text-3xl sm:text-6xl lg:text-[66px] text-white font-normal leading-[1.1] tracking-wide drop-shadow-md">
                     «Искусство нежности в каждом десерте — ручная работа, рождённая из любви и вдохновения»
                 </h1>
 
-                <p class="text-white/85 text-sm sm:text-lg font-light max-w-2xl leading-relaxed">
+                <p class="text-white/85 text-xs sm:text-lg font-light max-w-2xl leading-relaxed">
                     Авторские тарты, французские макаронс, воздушные меренговые рулеты и муссовые торты на заказ в мастерской RAYMOUSSE в г. Покровск.
                 </p>
 
-                <div class="pt-2 flex flex-wrap items-center gap-4">
+                <div class="pt-1 sm:pt-2 flex flex-wrap items-center gap-2.5 sm:gap-4">
                     <a href="#catalog-section"
-                        class="px-7 py-3.5 bg-white text-raywine hover:bg-raycream2 text-xs sm:text-sm uppercase tracking-[0.18em] font-semibold transition-colors shadow-lg">
+                        class="px-5 py-3 sm:px-7 sm:py-3.5 bg-white text-raywine hover:bg-raycream2 text-[11px] sm:text-sm uppercase tracking-[0.15em] sm:tracking-[0.18em] font-semibold transition-colors shadow-lg">
                         ОТКРЫТЬ КАТАЛОГ
                     </a>
                     <a href="#box-builder-section"
-                        class="inline-flex items-center space-x-2.5 px-7 py-3.5 bg-black/35 hover:bg-black/50 backdrop-blur-md border border-white/35 text-white text-xs sm:text-sm uppercase tracking-[0.18em] font-medium transition-colors">
+                        class="inline-flex items-center space-x-2 px-5 py-3 sm:px-7 sm:py-3.5 bg-black/35 hover:bg-black/50 backdrop-blur-md border border-white/35 text-white text-[11px] sm:text-sm uppercase tracking-[0.15em] sm:tracking-[0.18em] font-medium transition-colors">
                         <i class="fa-solid fa-gift text-raygoldlight"></i>
                         <span>СОБЕРИ СВОЙ БОКС</span>
                     </a>
@@ -269,27 +270,27 @@
             </div>
         </div>
 
-        <div class="relative z-20 px-6 sm:px-10 lg:px-16 pb-6 flex">
+        <div class="relative z-20 px-4 sm:px-10 lg:px-16 pb-5 sm:pb-6 flex">
             <button type="button" onclick="openAccessibilityModal()"
-                class="ml-auto inline-flex items-center space-x-2.5 px-4 py-2 rounded-full bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white text-[11px] sm:text-xs uppercase tracking-[0.15em] transition-colors">
-                <i class="fa-solid fa-eye text-sm"></i>
+                class="ml-auto inline-flex items-center space-x-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white text-[10px] sm:text-xs uppercase tracking-[0.14em] transition-colors">
+                <i class="fa-solid fa-eye text-xs sm:text-sm"></i>
                 <span>ДЛЯ СЛАБОВИДЯЩИХ</span>
             </button>
         </div>
     </section>
 
     <!-- ================= О НАС ================= -->
-    <section id="about-section" class="scroll-mt-24 py-20 sm:py-24 px-4 sm:px-6 lg:px-10 surface-alt border-b laduree-frame">
-        <div class="max-w-4xl mx-auto text-center space-y-6">
+    <section id="about-section" class="scroll-mt-20 py-14 sm:py-24 px-4 sm:px-6 lg:px-10 surface-alt border-b laduree-frame">
+        <div class="max-w-4xl mx-auto text-center space-y-4 sm:space-y-6">
             <span class="text-xs uppercase tracking-[0.25em] text-rayrosedark font-semibold">
                 О нас • История создания
             </span>
-            <h2 class="font-serif text-3xl sm:text-5xl text-theme-main leading-tight">
+            <h2 class="font-serif text-2xl sm:text-5xl text-theme-main leading-tight">
                 Как появился <span class="font-serif tracking-[0.14em]">RAYMOUSSE</span> в Покровске
             </h2>
-            <div class="w-20 h-[1px] bg-raygold mx-auto my-6"></div>
+            <div class="w-20 h-[1px] bg-raygold mx-auto my-4 sm:my-6"></div>
 
-            <div class="space-y-4 text-sm sm:text-base text-theme-muted leading-relaxed text-left sm:text-center">
+            <div class="space-y-3 sm:space-y-4 text-sm sm:text-base text-theme-muted leading-relaxed text-left sm:text-center">
                 <p>
                     Кондитерская <strong class="text-theme-main">RAYMOUSSE</strong> появилась в 2025 году как первый в г. Покровск бутик современных десертов ручной работы «прямиком из печи». Идея родилась из желания делиться нежными вкусами, аккуратной подачей и атмосферой уютной мастерской, куда хочется возвращаться за поводом и без.
                 </p>
@@ -301,34 +302,34 @@
     </section>
 
     <!-- ================= КАТАЛОГ ================= -->
-    <section id="catalog-section" class="font-editorial py-16 sm:py-20 px-4 sm:px-8 lg:px-12 surface-main border-b laduree-frame">
+    <section id="catalog-section" class="font-editorial py-12 sm:py-20 px-3 sm:px-8 lg:px-12 surface-main border-b laduree-frame">
         <div class="max-w-[1520px] mx-auto">
 
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-5 border-b border-raygold/30 text-[17px] sm:text-[19px]">
-                <nav id="category-filters" class="flex flex-wrap items-center gap-y-2 text-theme-main">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-raygold/30 text-[15px] sm:text-[19px]">
+                <nav id="category-filters" class="flex flex-wrap items-center gap-y-1.5 text-theme-main">
                     <button type="button" onclick="setCategoryFilter('Все')" data-cat="Все"
                         class="cat-btn font-semibold underline underline-offset-8 decoration-raywine transition-opacity">
                         Все
                     </button>
-                    <span class="mx-3 text-raygold/70 select-none">•</span>
+                    <span class="mx-2 sm:mx-3 text-raygold/70 select-none">•</span>
 
                     <button type="button" onclick="setCategoryFilter('Муссовые десерты')" data-cat="Муссовые десерты"
                         class="cat-btn opacity-75 hover:opacity-100 transition-opacity">
                         Муссовые десерты
                     </button>
-                    <span class="mx-3 text-raygold/70 select-none">•</span>
+                    <span class="mx-2 sm:mx-3 text-raygold/70 select-none">•</span>
 
                     <button type="button" onclick="setCategoryFilter('Макаронс и рулеты')" data-cat="Макаронс и рулеты"
                         class="cat-btn opacity-75 hover:opacity-100 transition-opacity">
                         Макаронс и рулеты
                     </button>
-                    <span class="mx-3 text-raygold/70 select-none">•</span>
+                    <span class="mx-2 sm:mx-3 text-raygold/70 select-none">•</span>
 
                     <button type="button" onclick="setCategoryFilter('Тарты')" data-cat="Тарты"
                         class="cat-btn opacity-75 hover:opacity-100 transition-opacity">
                         Тарты
                     </button>
-                    <span class="mx-3 text-raygold/70 select-none">•</span>
+                    <span class="mx-2 sm:mx-3 text-raygold/70 select-none">•</span>
 
                     <button type="button" onclick="setCategoryFilter('Новогодняя коллекция 2026')" data-cat="Новогодняя коллекция 2026"
                         class="cat-btn opacity-75 hover:opacity-100 transition-opacity">
@@ -337,9 +338,9 @@
                 </nav>
 
                 <div class="flex items-center space-x-2 text-theme-main">
-                    <label for="sort-select" class="text-[17px] opacity-80">Сортировка:</label>
+                    <label for="sort-select" class="text-[15px] sm:text-[17px] opacity-80">Сортировка:</label>
                     <select id="sort-select" onchange="renderCatalog()"
-                        class="bg-transparent text-theme-main text-[17px] font-medium focus:outline-none cursor-pointer pr-2">
+                        class="bg-transparent text-theme-main text-[15px] sm:text-[17px] font-medium focus:outline-none cursor-pointer pr-2">
                         <option value="popular" class="bg-raycream text-raywine">По умолчанию</option>
                         <option value="price-asc" class="bg-raycream text-raywine">Сначала дешевле</option>
                         <option value="price-desc" class="bg-raycream text-raywine">Сначала дороже</option>
@@ -347,114 +348,115 @@
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2.5 mb-10">
-                <span class="text-sm uppercase tracking-[0.16em] text-theme-muted mr-1">Повод и формат:</span>
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5 mb-6 sm:mb-10">
+                <span class="text-xs sm:text-sm uppercase tracking-[0.14em] text-theme-muted mr-1">Формат:</span>
 
                 <button type="button" onclick="toggleOccasionFilter('all')" data-occasion="all"
-                    class="occ-btn px-4 py-1.5 rounded-full text-sm sm:text-base bg-raywine text-raycream border border-raywine transition-all">
-                    Все форматы
+                    class="occ-btn px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-xs sm:text-base bg-raywine text-raycream border border-raywine transition-all">
+                    Все
                 </button>
                 <button type="button" onclick="toggleOccasionFilter('tea')" data-occasion="tea"
-                    class="occ-btn px-4 py-1.5 rounded-full text-sm sm:text-base surface-alt text-theme-main border border-raygold/40 hover:border-raywine transition-all">
-                    К чаю / порционно
+                    class="occ-btn px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-xs sm:text-base surface-alt text-theme-main border border-raygold/40 hover:border-raywine transition-all">
+                    К чаю
                 </button>
                 <button type="button" onclick="toggleOccasionFilter('holiday')" data-occasion="holiday"
-                    class="occ-btn px-4 py-1.5 rounded-full text-sm sm:text-base surface-alt text-theme-main border border-raygold/40 hover:border-raywine transition-all">
-                    На праздник / торт
+                    class="occ-btn px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-xs sm:text-base surface-alt text-theme-main border border-raygold/40 hover:border-raywine transition-all">
+                    Праздник
                 </button>
                 <button type="button" onclick="toggleOccasionFilter('pp')" data-occasion="pp"
-                    class="occ-btn px-4 py-1.5 rounded-full text-sm sm:text-base surface-alt text-theme-main border border-raygold/40 hover:border-raywine transition-all">
-                    ПП / менее сладкое
+                    class="occ-btn px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-xs sm:text-base surface-alt text-theme-main border border-raygold/40 hover:border-raywine transition-all">
+                    ПП
                 </button>
             </div>
 
-            <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-7 gap-y-12"></div>
+            <!-- Компактная сетка: 2 колонки на телефоне (4 карточки на экран), 3 на планшете, 4 на ПК -->
+            <div id="catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-6 sm:gap-x-7 sm:gap-y-12"></div>
         </div>
     </section>
 
     <!-- ================= КОНСТРУКТОР БОКСОВ ================= -->
-    <section id="box-builder-section" class="font-editorial pt-6 pb-16 sm:pt-10 sm:pb-24 px-4 sm:px-8 lg:px-10 surface-alt border-b laduree-frame">
-        <div class="max-w-[1460px] mx-auto space-y-10">
-            <div class="text-center max-w-2xl mx-auto space-y-3">
-                <h2 class="font-serif text-3xl sm:text-5xl text-theme-main font-normal tracking-wide">
+    <section id="box-builder-section" class="font-editorial pt-6 pb-12 sm:pt-10 sm:pb-24 px-3 sm:px-8 lg:px-10 surface-alt border-b laduree-frame">
+        <div class="max-w-[1460px] mx-auto space-y-6 sm:space-y-10">
+            <div class="text-center max-w-2xl mx-auto space-y-2 sm:space-y-3">
+                <h2 class="font-serif text-2xl sm:text-5xl text-theme-main font-normal tracking-wide">
                     Собери свой бокс
                 </h2>
-                <p class="text-lg sm:text-xl text-theme-muted">
+                <p class="text-sm sm:text-xl text-theme-muted">
                     Выберите формат, наполните ячейки десертами и при желании добавьте атласную ленточку
                 </p>
 
-                <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
+                <div class="pt-2 sm:pt-4 flex flex-wrap items-center justify-center gap-1.5 sm:gap-3">
                     <button type="button" onclick="setBoxType('tarts-3')" data-box-type="tarts-3"
-                        class="box-type-btn px-5 py-2.5 border border-raywine bg-raywine text-raycream text-base sm:text-lg tracking-wide transition-all">
-                        Бокс тартов • 3 ячейки
+                        class="box-type-btn px-3 py-1.5 sm:px-5 sm:py-2.5 border border-raywine bg-raywine text-raycream text-xs sm:text-lg tracking-wide transition-all">
+                        Тарты • 3
                     </button>
                     <button type="button" onclick="setBoxType('tarts-6')" data-box-type="tarts-6"
-                        class="box-type-btn px-5 py-2.5 border border-raygold/50 surface-card text-theme-main text-base sm:text-lg tracking-wide hover:border-raywine transition-all">
-                        Бокс тартов • 6 ячеек
+                        class="box-type-btn px-3 py-1.5 sm:px-5 sm:py-2.5 border border-raygold/50 surface-card text-theme-main text-xs sm:text-lg tracking-wide hover:border-raywine transition-all">
+                        Тарты • 6
                     </button>
                     <button type="button" onclick="setBoxType('macarons-6')" data-box-type="macarons-6"
-                        class="box-type-btn px-5 py-2.5 border border-raygold/50 surface-card text-theme-main text-base sm:text-lg tracking-wide hover:border-raywine transition-all">
-                        Пенал макаронс • 6 шт.
+                        class="box-type-btn px-3 py-1.5 sm:px-5 sm:py-2.5 border border-raygold/50 surface-card text-theme-main text-xs sm:text-lg tracking-wide hover:border-raywine transition-all">
+                        Макаронс • 6
                     </button>
                 </div>
             </div>
 
-            <div class="surface-card rounded-2xl laduree-frame p-6 sm:p-10 lg:p-12 shadow-sm space-y-10">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                    <div class="lg:col-span-6 flex flex-col items-center space-y-5">
+            <div class="surface-card rounded-2xl laduree-frame p-3.5 sm:p-10 lg:p-12 shadow-sm space-y-6 sm:space-y-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-6 flex flex-col items-center space-y-3 sm:space-y-5">
                         <div id="box-topview-canvas" class="w-full max-w-[640px] flex items-center justify-center"></div>
 
-                        <div class="flex flex-wrap items-center justify-center gap-3 text-sm sm:text-base">
+                        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs sm:text-base">
                             <button type="button" onclick="autoFillMixBox()"
-                                class="px-5 py-2.5 rounded-full surface-alt border border-raygold/40 text-theme-main hover:border-raywine transition-all">
-                                <i class="fa-solid fa-wand-magic-sparkles text-raygold mr-1.5"></i>
-                                Собрать микс вкусов
+                                class="px-3.5 py-1.5 sm:px-5 sm:py-2.5 rounded-full surface-alt border border-raygold/40 text-theme-main hover:border-raywine transition-all">
+                                <i class="fa-solid fa-wand-magic-sparkles text-raygold mr-1"></i>
+                                Микс вкусов
                             </button>
                             <button type="button" onclick="clearCurrentBox()"
-                                class="px-5 py-2.5 rounded-full surface-alt border border-raygold/40 text-theme-muted hover:text-theme-main transition-all">
-                                Очистить ячейки
+                                class="px-3.5 py-1.5 sm:px-5 sm:py-2.5 rounded-full surface-alt border border-raygold/40 text-theme-muted hover:text-theme-main transition-all">
+                                Очистить
                             </button>
                         </div>
                     </div>
 
-                    <div class="lg:col-span-6 space-y-6">
-                        <div class="text-center lg:text-left border-b border-raygold/25 pb-4">
-                            <h3 id="box-title" class="font-serif text-2xl sm:text-4xl text-theme-main uppercase tracking-wider font-normal">
+                    <div class="lg:col-span-6 space-y-4 sm:space-y-6">
+                        <div class="text-center lg:text-left border-b border-raygold/25 pb-2.5 sm:pb-4">
+                            <h3 id="box-title" class="font-serif text-lg sm:text-4xl text-theme-main uppercase tracking-wider font-normal">
                                 БОКС ТАРТОВ НА 3 ЯЧЕЙКИ
                             </h3>
-                            <p id="box-subtitle" class="text-base sm:text-lg text-theme-muted mt-1.5">
+                            <p id="box-subtitle" class="text-xs sm:text-lg text-theme-muted mt-1">
                                 Нажмите на ячейку в коробке и выберите тарт
                             </p>
                         </div>
 
-                        <div id="box-flavors-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4 max-h-[420px] overflow-y-auto pr-1"></div>
+                        <div id="box-flavors-grid" class="grid grid-cols-3 gap-2 sm:gap-4 max-h-[270px] sm:max-h-[420px] overflow-y-auto pr-0.5"></div>
 
-                        <div class="p-4 sm:p-5 rounded-xl surface-alt laduree-frame space-y-3">
+                        <div class="p-3 sm:p-5 rounded-xl surface-alt laduree-frame space-y-2.5">
                             <div class="flex items-center justify-between gap-2">
-                                <label for="box-ribbon-toggle" class="inline-flex items-center space-x-3 cursor-pointer select-none">
+                                <label for="box-ribbon-toggle" class="inline-flex items-center space-x-2 cursor-pointer select-none">
                                     <input type="checkbox" id="box-ribbon-toggle" onchange="toggleBoxRibbon(this.checked)"
                                         class="w-4 h-4 accent-[#2B1B1E] rounded cursor-pointer">
-                                    <span class="text-base sm:text-lg text-theme-main font-medium">
-                                        Перевязать атласной ленточкой
+                                    <span class="text-xs sm:text-lg text-theme-main font-medium">
+                                        Атласная ленточка
                                     </span>
                                 </label>
-                                <span id="box-ribbon-price-badge" class="text-sm sm:text-base text-theme-muted">
+                                <span id="box-ribbon-price-badge" class="text-xs sm:text-base text-theme-muted">
                                     В подарок
                                 </span>
                             </div>
 
                             <div id="box-ribbon-colors-wrap" class="hidden pt-2 border-t border-raygold/20">
-                                <div class="text-sm uppercase tracking-wider text-theme-muted mb-2.5">
-                                    Цвет ленточки: <strong id="selected-ribbon-name" class="text-theme-main">Винная (Raywine)</strong>
+                                <div class="text-xs sm:text-sm uppercase tracking-wider text-theme-muted mb-2">
+                                    Цвет: <strong id="selected-ribbon-name" class="text-theme-main">Винная (Raywine)</strong>
                                 </div>
-                                <div id="box-ribbon-colors" class="flex flex-wrap gap-3"></div>
+                                <div id="box-ribbon-colors" class="flex flex-wrap gap-2.5"></div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="pt-8 border-t border-raygold/30 max-w-3xl mx-auto space-y-5 text-center">
-                    <div class="p-4 sm:p-5 rounded-xl surface-alt laduree-frame space-y-2 text-base sm:text-lg text-left">
+                <div class="pt-4 sm:pt-8 border-t border-raygold/30 max-w-3xl mx-auto space-y-3.5 sm:space-y-5 text-center">
+                    <div class="p-3 sm:p-5 rounded-xl surface-alt laduree-frame space-y-1.5 text-xs sm:text-lg text-left">
                         <div class="flex items-center justify-between text-theme-muted font-medium">
                             <span>Десерты (<span id="box-progress-text">0 / 3</span>):</span>
                             <span id="box-desserts-price" class="text-theme-main font-semibold">0 ₽</span>
@@ -463,21 +465,21 @@
                             <span>Упаковка:</span>
                             <span class="text-theme-main">150 ₽</span>
                         </div>
-                        <p id="box-summary-text" class="text-base sm:text-lg text-theme-main pt-2.5 border-t border-raygold/20 leading-relaxed">
+                        <p id="box-summary-text" class="text-xs sm:text-lg text-theme-main pt-2 border-t border-raygold/20 leading-relaxed">
                             Выберите десерты для каждой ячейки
                         </p>
                     </div>
 
-                    <div class="space-y-2.5">
+                    <div class="space-y-2">
                         <button type="button" onclick="addCustomBoxToCart()"
-                            class="w-full py-4 sm:py-5 px-6 bg-[#181515] hover:bg-raywine text-white transition-all text-lg sm:text-xl tracking-wide flex items-center justify-center space-x-3 shadow">
-                            <span>Добавить бокс в корзину</span>
+                            class="w-full py-3 sm:py-5 px-4 sm:px-6 bg-[#181515] hover:bg-raywine text-white transition-all text-sm sm:text-xl tracking-wide flex items-center justify-center space-x-2 shadow">
+                            <span>Добавить бокс</span>
                             <span>—</span>
                             <span id="box-total-price" class="font-semibold">150 ₽</span>
                         </button>
-                        <div class="flex items-center justify-center space-x-2 text-sm sm:text-base text-theme-muted">
+                        <div class="flex items-center justify-center space-x-2 text-xs sm:text-base text-theme-muted">
                             <i class="fa-regular fa-snowflake text-raygold"></i>
-                            <span>Свежая сборка под заказ • Предоплата 50% • Покровск и Якутск</span>
+                            <span>Предоплата 50% • Покровск и Якутск</span>
                         </div>
                     </div>
                 </div>
@@ -486,40 +488,30 @@
     </section>
 
     <!-- ================= ОТЗЫВЫ И КАРТА ================= -->
-    <section id="reviews-and-map" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-10 surface-main border-b laduree-frame">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-            <div class="lg:col-span-6 surface-card p-6 sm:p-8 rounded-2xl laduree-frame flex flex-col justify-between space-y-6">
-                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-raygold/25">
-                    <div>
-                        <h2 class="font-serif text-2xl sm:text-3xl text-theme-main mt-1">
-                            Отзывы гостей
-                        </h2>
-                    </div>
+    <section id="reviews-and-map" class="py-14 sm:py-24 px-4 sm:px-6 lg:px-10 surface-main border-b laduree-frame">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
+            <div class="lg:col-span-6 surface-card p-5 sm:p-8 rounded-2xl laduree-frame flex flex-col justify-between space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-raygold/25">
+                    <h2 class="font-serif text-2xl sm:text-3xl text-theme-main">Отзывы гостей</h2>
                 </div>
 
                 <div class="overflow-hidden my-auto">
                     <div id="single-review-track" class="flex transition-transform duration-500 ease-out"></div>
                 </div>
 
-                <div class="flex items-center justify-between pt-4 border-t border-raygold/20">
-                    <div id="single-review-dots" class="flex items-center space-x-2.5"></div>
+                <div class="flex items-center justify-between pt-3 border-t border-raygold/20">
+                    <div id="single-review-dots" class="flex items-center space-x-2"></div>
                     <span id="single-review-counter" class="text-xs text-theme-muted">1 / 4</span>
                 </div>
             </div>
 
-            <div class="lg:col-span-6 surface-card p-6 sm:p-8 rounded-2xl laduree-frame flex flex-col justify-between space-y-5">
-                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-raygold/25">
-                    <div>
-                        <span class="text-[11px] uppercase tracking-[0.22em] text-rayrosedark font-semibold block">
-                            Как нас найти
-                        </span>
-                        <h2 class="font-serif text-2xl sm:text-3xl text-theme-main leading-tight">
-                            г. Покровск
-                        </h2>
-                    </div>
+            <div class="lg:col-span-6 surface-card p-5 sm:p-8 rounded-2xl laduree-frame flex flex-col justify-between space-y-4">
+                <div class="pb-3 border-b border-raygold/25">
+                    <span class="text-[11px] uppercase tracking-[0.22em] text-rayrosedark font-semibold block">Как нас найти</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl text-theme-main leading-tight">г. Покровск</h2>
                 </div>
 
-                <div class="relative w-full flex-grow min-h-[290px] sm:min-h-[320px] rounded-xl overflow-hidden laduree-frame surface-alt">
+                <div class="relative w-full flex-grow min-h-[240px] sm:min-h-[320px] rounded-xl overflow-hidden laduree-frame surface-alt">
                     <iframe
                         id="dgis-map-frame"
                         title="Карта Покровска — RAYMOUSSE"
@@ -529,12 +521,9 @@
                     </iframe>
                 </div>
 
-                <div class="flex items-center justify-between text-xs text-theme-muted pt-1">
-                    <span>Республика Саха (Якутия), г. Покровск • ТЦ «Бульвар»</span>
-                    <a href="https://go.2gis.com/n0EWc"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="text-rayrosedark hover:underline font-medium">
+                <div class="flex items-center justify-between text-xs text-theme-muted pt-1 gap-2">
+                    <span class="truncate">г. Покровск • ТЦ «Бульвар»</span>
+                    <a href="https://go.2gis.com/n0EWc" target="_blank" rel="noopener noreferrer" class="text-rayrosedark hover:underline font-medium shrink-0">
                         Точка на карте →
                     </a>
                 </div>
@@ -543,89 +532,78 @@
     </section>
 
     <!-- ================= ДОСТАВКА И КОНТАКТЫ ================= -->
-    <section id="delivery-contacts" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-10 surface-alt">
-        <div class="max-w-7xl mx-auto space-y-12">
+    <section id="delivery-contacts" class="py-14 sm:py-24 px-4 sm:px-6 lg:px-10 surface-alt">
+        <div class="max-w-7xl mx-auto space-y-10">
             <div class="space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                     <div>
                         <span class="text-xs uppercase tracking-[0.25em] text-rayrosedark font-semibold">Доставка и получение</span>
-                        <h2 class="font-serif text-3xl sm:text-4xl text-theme-main mt-1">Условия заказа и где забрать</h2>
+                        <h2 class="font-serif text-2xl sm:text-4xl text-theme-main mt-1">Условия заказа и где забрать</h2>
                     </div>
-                    <span class="text-xs text-theme-muted">Актуальные правила по материалам @raymousse_pkr</span>
+                    <span class="text-xs text-theme-muted">@raymousse_pkr</span>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-                    <div class="p-6 surface-card rounded-2xl laduree-frame flex flex-col justify-between space-y-3">
-                        <div class="space-y-2">
-                            <h3 class="font-serif text-lg font-semibold text-theme-main flex items-center space-x-2">
-                                <i class="fa-solid fa-percent text-raygold"></i>
-                                <span>Предоплата 50%</span>
-                            </h3>
-                            <p class="text-xs text-theme-muted leading-relaxed">
-                                Заказы на муссовые торты, наборы и позиции под заказ запускаются в работу после предоплаты 50%. Остаток вносится при получении.
-                            </p>
-                        </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                    <div class="p-5 surface-card rounded-2xl laduree-frame space-y-2">
+                        <h3 class="font-serif text-lg font-semibold text-theme-main flex items-center space-x-2">
+                            <i class="fa-solid fa-percent text-raygold"></i>
+                            <span>Предоплата 50%</span>
+                        </h3>
+                        <p class="text-xs text-theme-muted leading-relaxed">
+                            Заказы запускаются в работу после предоплаты 50%. Остаток вносится при получении.
+                        </p>
                     </div>
 
-                    <div class="p-6 surface-card rounded-2xl laduree-frame flex flex-col justify-between space-y-3">
-                        <div class="space-y-2">
-                            <h3 class="font-serif text-lg font-semibold text-theme-main flex items-center space-x-2">
-                                <i class="fa-solid fa-truck-fast text-raygold"></i>
-                                <span>Доставка в Якутск и по сёлам</span>
-                            </h3>
-                            <p class="text-xs text-theme-muted leading-relaxed">
-                                Организуем доставку курьером в Якутск и близлежащие сёла — дату, время и стоимость уточняем при оформлении заказа.
-                            </p>
-                        </div>
+                    <div class="p-5 surface-card rounded-2xl laduree-frame space-y-2">
+                        <h3 class="font-serif text-lg font-semibold text-theme-main flex items-center space-x-2">
+                            <i class="fa-solid fa-truck-fast text-raygold"></i>
+                            <span>Якутск и сёла</span>
+                        </h3>
+                        <p class="text-xs text-theme-muted leading-relaxed">
+                            Доставка курьером в Якутск и близлежащие сёла — дату и стоимость уточняем при оформлении.
+                        </p>
                     </div>
 
-                    <div class="p-6 surface-card rounded-2xl laduree-frame flex flex-col justify-between space-y-3">
-                        <div class="space-y-2">
-                            <h3 class="font-serif text-lg font-semibold text-theme-main flex items-center space-x-2">
-                                <i class="fa-solid fa-store text-raygold"></i>
-                                <span>Покровск • «Бульвар»</span>
-                            </h3>
-                            <p class="text-xs text-theme-muted leading-relaxed">
-                                Выдача заказов и точка в г. Покровск: <strong class="text-theme-main">ул. Братьев Ксенофонтовых, 23 («Бульвар»)</strong>.
-                            </p>
-                        </div>
+                    <div class="p-5 surface-card rounded-2xl laduree-frame space-y-2">
+                        <h3 class="font-serif text-lg font-semibold text-theme-main flex items-center space-x-2">
+                            <i class="fa-solid fa-store text-raygold"></i>
+                            <span>Покровск • «Бульвар»</span>
+                        </h3>
+                        <p class="text-xs text-theme-muted leading-relaxed">
+                            ул. Братьев Ксенофонтовых, 23 («Бульвар»).
+                        </p>
                     </div>
 
-                    <div class="p-6 surface-card rounded-2xl laduree-frame flex flex-col justify-between space-y-3">
-                        <div class="space-y-2">
-                            <h3 class="font-serif text-lg font-semibold text-theme-main flex items-center space-x-2">
-                                <i class="fa-solid fa-basket-shopping text-raygold"></i>
-                                <span>Магазины-партнёры</span>
-                            </h3>
-                            <p class="text-xs text-theme-muted leading-relaxed">
-                                «IZImart» — ул. Иноземцевой, 1;
-                                «Луккул» в ТЦ «Эдэм» — ул. Николаева, 5;
-                                «Мозайка» — ул. Комсомольская, 19;
-                                с. Мохсоголлох (магазин «Илгэ» — ул. Соколиная, 12Е).
-                            </p>
-                        </div>
+                    <div class="p-5 surface-card rounded-2xl laduree-frame space-y-2">
+                        <h3 class="font-serif text-lg font-semibold text-theme-main flex items-center space-x-2">
+                            <i class="fa-solid fa-basket-shopping text-raygold"></i>
+                            <span>Партнёры</span>
+                        </h3>
+                        <p class="text-xs text-theme-muted leading-relaxed">
+                            «IZImart», «Луккул» в ТЦ «Эдэм», «Мозайка», с. Мохсоголлох («Илгэ»).
+                        </p>
                     </div>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-                <div class="surface-card p-7 sm:p-10 rounded-2xl laduree-frame space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-12 items-start">
+                <div class="surface-card p-5 sm:p-10 rounded-2xl laduree-frame space-y-5">
                     <div>
                         <span class="text-xs uppercase tracking-[0.25em] text-rayrosedark font-semibold">Контакты</span>
-                        <h3 class="font-serif text-3xl text-theme-main mt-1">RAYMOUSSE в Покровске</h3>
+                        <h3 class="font-serif text-2xl sm:text-3xl text-theme-main mt-1">RAYMOUSSE в Покровске</h3>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-theme-muted">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-theme-muted">
                         <div>
                             <span class="uppercase tracking-wider opacity-70 block">Город и улус</span>
-                            <p class="font-medium text-theme-main mt-0.5">Республика Саха (Якутия), г. Покровск, Хангаласский улус</p>
+                            <p class="font-medium text-theme-main mt-0.5">Республика Саха (Якутия), г. Покровск</p>
                         </div>
                         <div>
                             <span class="uppercase tracking-wider opacity-70 block">Instagram</span>
                             <a href="https://instagram.com/raymousse_pkr" target="_blank" class="font-semibold text-rayrosedark hover:underline mt-0.5 inline-block">@raymousse_pkr</a>
                         </div>
                         <div>
-                            <span class="uppercase tracking-wider opacity-70 block">WhatsApp для заказа</span>
+                            <span class="uppercase tracking-wider opacity-70 block">WhatsApp</span>
                             <a href="https://wa.me/79142293494" target="_blank" class="font-semibold text-theme-main hover:text-rayrosedark mt-0.5 inline-block">+7 (914) 229-34-94</a>
                         </div>
                         <div>
@@ -634,24 +612,24 @@
                         </div>
                     </div>
 
-                    <div class="pt-3 border-t laduree-frame flex flex-wrap gap-3">
-                        <a href="https://wa.me/79142293494" target="_blank" class="inline-flex items-center space-x-2 px-5 py-3 rounded-xl bg-raywine text-raycream hover:bg-raychoco text-xs uppercase tracking-wider font-semibold transition-all">
+                    <div class="pt-3 border-t laduree-frame flex flex-wrap gap-2.5">
+                        <a href="https://wa.me/79142293494" target="_blank" class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-raywine text-raycream hover:bg-raychoco text-xs uppercase tracking-wider font-semibold transition-all">
                             <i class="fa-brands fa-whatsapp text-sm"></i>
-                            <span>Написать в WhatsApp</span>
+                            <span>WhatsApp</span>
                         </a>
-                        <a href="https://instagram.com/raymousse_pkr" target="_blank" class="inline-flex items-center space-x-2 px-5 py-3 rounded-xl surface-alt text-theme-main border border-raygold/50 hover:border-raygold text-xs uppercase tracking-wider font-semibold transition-all">
+                        <a href="https://instagram.com/raymousse_pkr" target="_blank" class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl surface-alt text-theme-main border border-raygold/50 hover:border-raygold text-xs uppercase tracking-wider font-semibold transition-all">
                             <i class="fa-brands fa-instagram text-sm"></i>
-                            <span>Профиль @raymousse_pkr</span>
+                            <span>@raymousse_pkr</span>
                         </a>
                     </div>
                 </div>
 
-                <div class="surface-card p-7 sm:p-10 rounded-2xl laduree-frame space-y-4">
+                <div class="surface-card p-5 sm:p-10 rounded-2xl laduree-frame space-y-4">
                     <div>
                         <span class="text-xs uppercase tracking-[0.25em] text-rayrosedark font-semibold">Обратная связь</span>
                         <h3 class="font-serif text-2xl text-theme-main mt-1">Обратный звонок</h3>
                     </div>
-                    <p class="text-xs text-theme-muted">Оставьте имя и телефон — подскажем по наличию, начинке, декору и доставке в Якутск или по улусу.</p>
+                    <p class="text-xs text-theme-muted">Оставьте имя и телефон — подскажем по наличию и доставке.</p>
                     <form onsubmit="submitCallback(event)" class="space-y-3 pt-1">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <input type="text" required placeholder="Ваше имя" class="w-full px-4 py-3 surface-main border border-raygold/40 rounded-xl text-sm text-theme-main focus:outline-none focus:border-raygold">
@@ -667,9 +645,9 @@
     </section>
 
     <!-- ================= FOOTER ================= -->
-    <footer class="bg-raywine text-raycream py-10 px-4 sm:px-6 lg:px-10 border-t border-raygold/30">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-            <div class="font-serif text-2xl tracking-[0.22em]">RAYMOUSSE</div>
+    <footer class="bg-raywine text-raycream py-8 px-4 sm:px-6 lg:px-10 border-t border-raygold/30">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <div class="font-serif text-xl sm:text-2xl tracking-[0.22em]">RAYMOUSSE</div>
             <div class="text-xs text-raycream/75">г. Покровск • Доставка в Якутск и сёлам •
                 <a href="https://instagram.com/raymousse_pkr" target="_blank" class="font-semibold text-rayrosedark hover:underline inline-block">@raymousse_pkr</a>
             </div>
@@ -678,7 +656,7 @@
 
     <!-- ================= МОДАЛЬНОЕ ОКНО ВХОДА ================= -->
     <div id="auth-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs hidden items-center justify-center p-4">
-        <div class="surface-card w-full max-w-md rounded-3xl p-7 shadow-2xl border laduree-frame relative">
+        <div class="surface-card w-full max-w-md rounded-3xl p-6 sm:p-7 shadow-2xl border laduree-frame relative">
             <button type="button" onclick="closeAuthModal()" class="w-8 h-8 rounded-full surface-alt text-theme-main flex items-center justify-center absolute top-5 right-5">
                 <i class="fa-solid fa-xmark"></i>
             </button>
@@ -686,12 +664,8 @@
             <h2 class="font-serif text-2xl text-theme-main text-center mb-5">Личный аккаунт</h2>
 
             <div id="auth-tabs-wrap" class="grid grid-cols-2 gap-2 p-1 rounded-2xl surface-alt mb-6">
-                <button id="tab-btn-login" type="button" onclick="switchAuthMode('login')" class="py-2.5 rounded-xl text-xs uppercase tracking-wider font-semibold bg-raywine text-raycream transition-all">
-                    Вход
-                </button>
-                <button id="tab-btn-register" type="button" onclick="switchAuthMode('register')" class="py-2.5 rounded-xl text-xs uppercase tracking-wider font-semibold text-theme-muted transition-all">
-                    Регистрация
-                </button>
+                <button id="tab-btn-login" type="button" onclick="switchAuthMode('login')" class="py-2.5 rounded-xl text-xs uppercase tracking-wider font-semibold bg-raywine text-raycream transition-all">Вход</button>
+                <button id="tab-btn-register" type="button" onclick="switchAuthMode('register')" class="py-2.5 rounded-xl text-xs uppercase tracking-wider font-semibold text-theme-muted transition-all">Регистрация</button>
             </div>
 
             <form id="auth-login-form" onsubmit="handleAuthLogin(event)" class="space-y-4">
@@ -703,9 +677,7 @@
                     <label class="block text-xs uppercase tracking-wider text-theme-muted mb-1 font-medium">Пароль</label>
                     <input type="password" id="login-password" required placeholder="Введите пароль" class="w-full px-4 py-3 surface-main border border-raygold/40 rounded-xl text-sm text-theme-main focus:outline-none focus:border-raygold">
                 </div>
-                <button type="submit" class="w-full py-3.5 bg-raywine text-raycream hover:bg-raychoco transition-all text-xs uppercase tracking-[0.2em] font-semibold rounded-xl shadow">
-                    Войти
-                </button>
+                <button type="submit" class="w-full py-3.5 bg-raywine text-raycream hover:bg-raychoco transition-all text-xs uppercase tracking-[0.2em] font-semibold rounded-xl shadow">Войти</button>
             </form>
 
             <form id="auth-register-form" onsubmit="handleAuthRegister(event)" class="space-y-4 hidden">
@@ -721,9 +693,7 @@
                     <label class="block text-xs uppercase tracking-wider text-theme-muted mb-1 font-medium">Пароль</label>
                     <input type="password" id="reg-password" required minlength="4" placeholder="Минимум 4 символа" class="w-full px-4 py-3 surface-main border border-raygold/40 rounded-xl text-sm text-theme-main focus:outline-none focus:border-raygold">
                 </div>
-                <button type="submit" class="w-full py-3.5 bg-raywine text-raycream hover:bg-raychoco transition-all text-xs uppercase tracking-[0.2em] font-semibold rounded-xl shadow">
-                    Зарегистрироваться
-                </button>
+                <button type="submit" class="w-full py-3.5 bg-raywine text-raycream hover:bg-raychoco transition-all text-xs uppercase tracking-[0.2em] font-semibold rounded-xl shadow">Зарегистрироваться</button>
             </form>
 
             <div id="auth-logged-box" class="hidden text-center space-y-4">
@@ -732,17 +702,15 @@
                     <div id="logged-user-name" class="font-serif text-xl text-theme-main font-semibold mt-1"></div>
                     <div id="logged-user-contact" class="text-xs text-theme-muted mt-0.5"></div>
                 </div>
-                <button type="button" onclick="handleAuthLogout()" class="w-full py-3 border border-raygold/50 text-theme-main hover:border-raygold rounded-xl text-xs uppercase tracking-wider font-semibold transition-all">
-                    Выйти из аккаунта
-                </button>
+                <button type="button" onclick="handleAuthLogout()" class="w-full py-3 border border-raygold/50 text-theme-main hover:border-raygold rounded-xl text-xs uppercase tracking-wider font-semibold transition-all">Выйти из аккаунта</button>
             </div>
         </div>
     </div>
 
     <!-- ================= PRODUCT MODAL ================= -->
-    <div id="product-modal" class="fixed inset-0 z-50 bg-raywine/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div id="product-modal" class="fixed inset-0 z-50 bg-raywine/80 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4">
         <div class="surface-card w-full max-w-4xl rounded-2xl overflow-hidden shadow-2xl border border-raygold/50 relative max-h-[92vh] flex flex-col">
-            <button type="button" onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-raycream text-raywine flex items-center justify-center shadow">
+            <button type="button" onclick="closeProductModal()" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-raycream text-raywine flex items-center justify-center shadow">
                 <i class="fa-solid fa-xmark"></i>
             </button>
             <div id="product-modal-body" class="overflow-y-auto"></div>
@@ -752,9 +720,9 @@
     <!-- ================= CART DRAWER ================= -->
     <div id="cart-drawer" class="fixed inset-0 z-50 bg-raywine/75 backdrop-blur-xs hidden justify-end">
         <div class="surface-card w-full max-w-md h-full shadow-2xl flex flex-col justify-between border-l border-raygold/40">
-            <div class="p-6 border-b laduree-frame flex items-center justify-between">
+            <div class="p-4 sm:p-6 border-b laduree-frame flex items-center justify-between">
                 <div>
-                    <h3 class="font-serif text-2xl text-theme-main">Ваша корзина</h3>
+                    <h3 class="font-serif text-xl sm:text-2xl text-theme-main">Ваша корзина</h3>
                     <span class="text-xs text-theme-muted">RAYMOUSSE • Покровск • Якутск</span>
                 </div>
                 <button type="button" onclick="closeCart()" class="w-9 h-9 rounded-full surface-alt text-theme-main flex items-center justify-center">
@@ -762,29 +730,28 @@
                 </button>
             </div>
 
-            <div class="p-6 overflow-y-auto flex-grow space-y-6">
+            <div class="p-4 sm:p-6 overflow-y-auto flex-grow space-y-5">
                 <div id="cart-items-list" class="space-y-3"></div>
 
                 <div id="checkout-block" class="hidden pt-4 border-t laduree-frame space-y-4">
                     <h4 class="font-serif text-lg text-theme-main">Оформление заказа</h4>
                     <div>
                         <label class="block text-[11px] uppercase tracking-wider text-theme-muted mb-1 font-semibold">Способ получения</label>
-                        <select id="delivery-method" onchange="updateCartTotals()" class="w-full px-3.5 py-2.5 surface-main border border-raygold/40 rounded-xl text-xs text-theme-main">
-                            <option value="pickup_bulvar">Самовывоз г. Покровск, ул. Бр. Ксенофонтовых, 23 («Бульвар»)</option>
-                            <option value="delivery_yakutsk">Доставка курьером в Якутск (предоплата 50%)</option>
-                            <option value="delivery_ulus">Доставка по сёлам (предоплата 50%)</option>
+                        <select id="delivery-method" onchange="updateCartTotals()" class="w-full px-3 py-2.5 surface-main border border-raygold/40 rounded-xl text-xs text-theme-main">
+                            <option value="pickup_bulvar">Самовывоз Покровск, «Бульвар»</option>
+                            <option value="delivery_yakutsk">Доставка курьером в Якутск (50%)</option>
+                            <option value="delivery_ulus">Доставка по сёлам (50%)</option>
                         </select>
                     </div>
                     <div id="delivery-address-wrap" class="hidden">
-                        <label class="block text-[11px] uppercase tracking-wider text-theme-muted mb-1 font-semibold">Адрес или населённый пункт доставки</label>
-                        <input type="text" id="checkout-address" placeholder="Город/село, улица, дом, квартира" class="w-full px-3.5 py-2.5 surface-main border border-raygold/40 rounded-xl text-xs text-theme-main">
+                        <label class="block text-[11px] uppercase tracking-wider text-theme-muted mb-1 font-semibold">Адрес доставки</label>
+                        <input type="text" id="checkout-address" placeholder="Город/село, улица, дом" class="w-full px-3.5 py-2.5 surface-main border border-raygold/40 rounded-xl text-xs text-theme-main">
                     </div>
-                    <div class="grid grid-cols-2 gap-2">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <input type="text" id="checkout-name" placeholder="Ваше имя" class="w-full px-3.5 py-2.5 surface-main border border-raygold/40 rounded-xl text-xs text-theme-main">
                         <input type="tel" id="checkout-phone" placeholder="Телефон" class="w-full px-3.5 py-2.5 surface-main border border-raygold/40 rounded-xl text-xs text-theme-main">
                     </div>
 
-                    <!-- НОВЫЙ БЛОК СПОСОБА ОПЛАТЫ ПРЕДОПЛАТЫ 50% -->
                     <div class="payment-box space-y-3" id="payment-box">
                         <div class="text-xs font-semibold text-theme-main">Способ оплаты предоплаты (50%)</div>
                         <div class="flex gap-2" role="radiogroup" aria-label="Способ оплаты">
@@ -798,28 +765,21 @@
                             </label>
                         </div>
 
-                        <!-- Реквизиты для СБП -->
                         <div id="sbp-info-box" class="p-2.5 rounded-lg bg-[#fffcf7] border border-[#d8cbb8] text-[11px] text-theme-muted leading-relaxed">
                             <strong class="text-theme-main block mb-0.5">СБП по номеру телефона:</strong>
-                            +7 (914) 229-34-94 (RAYMOUSSE).<br>
-                            После нажатия кнопки ниже система сформирует заявку и подтвердит оплату.
+                            +7 (914) 229-34-94 (RAYMOUSSE).
                         </div>
 
-                        <!-- Поле чека для перевода -->
                         <div id="receipt-field" class="hidden p-2.5 rounded-lg bg-[#fffcf7] border border-dashed border-[#c8b8a2] space-y-1.5 text-[11px]">
                             <label for="receipt-input" class="block font-semibold text-theme-main">Прикрепите чек перевода:</label>
                             <input type="file" id="receipt-input" accept="image/*,.pdf" onchange="handleReceiptChange(event)" class="w-full text-[11px]">
                             <div id="receipt-name" class="text-theme-muted">Файл не выбран</div>
                         </div>
                     </div>
-
-                    <p class="text-[11px] text-theme-muted leading-relaxed">
-                        Заказ запускается в работу после предоплаты 50%. Остаток 50% вносится при получении.
-                    </p>
                 </div>
             </div>
 
-            <div class="p-6 border-t laduree-frame space-y-2.5">
+            <div class="p-4 sm:p-6 border-t laduree-frame space-y-2">
                 <div class="flex justify-between text-xs text-theme-muted">
                     <span>Сумма товаров:</span>
                     <span id="subtotal-amount">0 ₽</span>
@@ -829,7 +789,7 @@
                     <span id="delivery-amount">Бесплатно</span>
                 </div>
                 <div class="flex justify-between text-xs font-semibold text-raywine">
-                    <span>Предоплата 50% (к оплате сейчас):</span>
+                    <span>Предоплата 50%:</span>
                     <span id="prepayment-amount">0 ₽</span>
                 </div>
                 <div class="flex justify-between text-[11px] text-theme-muted">
@@ -847,84 +807,58 @@
         </div>
     </div>
 
-    <!-- ================= МОДАЛЬНОЕ ОКНО СТАТУСА ЗАЯВКИ И ОПЛАТЫ ================= -->
+    <!-- ================= МОДАЛЬНОЕ ОКНО СТАТУСА ЗАЯВКИ ================= -->
     <div id="order-status-modal" class="fixed inset-0 z-[70] bg-black/65 backdrop-blur-xs hidden items-center justify-center p-4">
-        <div class="surface-card w-full max-w-md rounded-3xl p-6 sm:p-7 shadow-2xl border laduree-frame text-center space-y-4">
-            <div id="order-modal-badge" class="inline-block px-3 py-1 rounded-full bg-raycream2 text-raywine text-[11px] uppercase tracking-wider font-semibold">
-                Шаг 1 из 2 • Проверка
-            </div>
-            <div id="order-modal-icon" class="w-14 h-14 mx-auto rounded-full bg-raycream2 text-raywine flex items-center justify-center text-2xl">
-                <i class="fa-solid fa-spinner fa-spin"></i>
-            </div>
-            <h3 id="order-modal-title" class="font-serif text-2xl text-theme-main font-semibold">
-                Заявка отправлена, ждите ответ
-            </h3>
-            <p id="order-modal-text" class="text-xs sm:text-sm text-theme-muted leading-relaxed">
-                Мы получили ваш заказ и проверяем предоплату 50%. Пожалуйста, подождите несколько секунд...
-            </p>
+        <div class="surface-card w-full max-w-md rounded-3xl p-6 shadow-2xl border laduree-frame text-center space-y-4">
+            <div id="order-modal-badge" class="inline-block px-3 py-1 rounded-full bg-raycream2 text-raywine text-[11px] uppercase tracking-wider font-semibold">Проверка</div>
+            <div id="order-modal-icon" class="w-14 h-14 mx-auto rounded-full bg-raycream2 text-raywine flex items-center justify-center text-2xl"><i class="fa-solid fa-spinner fa-spin"></i></div>
+            <h3 id="order-modal-title" class="font-serif text-2xl text-theme-main font-semibold">Заявка отправлена</h3>
+            <p id="order-modal-text" class="text-xs sm:text-sm text-theme-muted leading-relaxed"></p>
             <div id="order-modal-pickup" class="hidden p-3.5 rounded-2xl bg-[#e9f3ea] text-[#1f4d28] text-xs sm:text-sm font-semibold leading-relaxed"></div>
-            <button type="button" onclick="closeOrderStatusModal()" class="w-full py-3.5 bg-raywine text-raycream hover:bg-raychoco rounded-xl text-xs uppercase tracking-[0.2em] font-semibold transition-all">
-                Понятно
-            </button>
+            <button type="button" onclick="closeOrderStatusModal()" class="w-full py-3.5 bg-raywine text-raycream hover:bg-raychoco rounded-xl text-xs uppercase tracking-[0.2em] font-semibold transition-all">Понятно</button>
         </div>
     </div>
 
     <!-- ================= АДМИН-ПАНЕЛЬ ================= -->
     <button id="admin-fab" type="button" onclick="openAdmin()"
-        class="fixed bottom-6 left-6 z-40 w-12 h-12 rounded-full bg-raywine text-raycream shadow-2xl border border-raygold/50 flex items-center justify-center hover:bg-raychoco transition-all"
+        class="fixed bottom-4 left-4 z-40 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-raywine text-raycream shadow-2xl border border-raygold/50 flex items-center justify-center hover:bg-raychoco transition-all"
         title="Админ-панель">
-        <i class="fa-solid fa-gear text-lg"></i>
+        <i class="fa-solid fa-gear text-sm sm:text-lg"></i>
     </button>
 
     <div id="admin-modal" class="fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6">
         <div class="surface-card w-full max-w-5xl max-h-[94vh] rounded-2xl shadow-2xl border laduree-frame flex flex-col overflow-hidden">
-
-            <div class="px-6 py-4 border-b laduree-frame flex items-center justify-between">
+            <div class="px-5 py-4 border-b laduree-frame flex items-center justify-between">
                 <div>
                     <h2 class="font-serif text-2xl text-theme-main">Админ-панель</h2>
-                    <p class="text-[11px] uppercase tracking-wider text-theme-muted">RAYMOUSSE • управление контентом</p>
+                    <p class="text-[11px] uppercase tracking-wider text-theme-muted">RAYMOUSSE</p>
                 </div>
                 <button type="button" onclick="closeAdmin()" class="w-9 h-9 rounded-full surface-alt text-theme-main flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-
-            <div id="admin-login" class="p-8 max-w-sm mx-auto w-full space-y-4">
+            <div id="admin-login" class="p-6 max-w-sm mx-auto w-full space-y-4">
                 <p class="text-sm text-theme-muted text-center">Введите пароль администратора</p>
-                <input id="admin-pass" type="password" placeholder="Пароль" onkeydown="if(event.key==='Enter')adminLogin()"
-                    class="w-full px-4 py-3 surface-main border border-raygold/40 rounded-xl text-sm text-theme-main focus:outline-none focus:border-raygold">
-                <button type="button" onclick="adminLogin()"
-                    class="w-full py-3 bg-raywine text-raycream rounded-xl text-xs uppercase tracking-wider font-semibold hover:bg-raychoco transition-all">
-                    Войти
-                </button>
-                <p class="text-[10px] text-theme-muted text-center">Пароль по умолчанию: <strong>raymousse</strong></p>
+                <input id="admin-pass" type="password" placeholder="Пароль" onkeydown="if(event.key==='Enter')adminLogin()" class="w-full px-4 py-3 surface-main border border-raygold/40 rounded-xl text-sm text-theme-main">
+                <button type="button" onclick="adminLogin()" class="w-full py-3 bg-raywine text-raycream rounded-xl text-xs uppercase tracking-wider font-semibold">Войти</button>
             </div>
-
             <div id="admin-workspace" class="hidden flex-grow flex flex-col overflow-hidden">
-                <div class="px-6 pt-4 flex flex-wrap gap-2 border-b laduree-frame">
-                    <button type="button" onclick="adminTab('products')" data-atab="products"
-                        class="admin-tab px-4 py-2.5 text-xs uppercase tracking-wider font-semibold border-b-2 border-raywine text-theme-main">Товары</button>
-                    <button type="button" onclick="adminTab('fillings')" data-atab="fillings"
-                        class="admin-tab px-4 py-2.5 text-xs uppercase tracking-wider font-semibold border-b-2 border-transparent text-theme-muted">Начинки</button>
-                    <button type="button" onclick="adminTab('reviews')" data-atab="reviews"
-                        class="admin-tab px-4 py-2.5 text-xs uppercase tracking-wider font-semibold border-b-2 border-transparent text-theme-muted">Отзывы</button>
-                    <button type="button" onclick="adminResetAll()"
-                        class="ml-auto px-4 py-2.5 text-[11px] uppercase tracking-wider text-rayrosedark hover:text-theme-main">
-                        Сбросить всё
-                    </button>
+                <div class="px-5 pt-3 flex flex-wrap gap-2 border-b laduree-frame">
+                    <button type="button" onclick="adminTab('products')" data-atab="products" class="admin-tab px-3 py-2 text-xs uppercase tracking-wider font-semibold border-b-2 border-raywine text-theme-main">Товары</button>
+                    <button type="button" onclick="adminTab('fillings')" data-atab="fillings" class="admin-tab px-3 py-2 text-xs uppercase tracking-wider font-semibold border-b-2 border-transparent text-theme-muted">Начинки</button>
+                    <button type="button" onclick="adminTab('reviews')" data-atab="reviews" class="admin-tab px-3 py-2 text-xs uppercase tracking-wider font-semibold border-b-2 border-transparent text-theme-muted">Отзывы</button>
+                    <button type="button" onclick="adminResetAll()" class="ml-auto px-3 py-2 text-[11px] uppercase tracking-wider text-rayrosedark">Сбросить</button>
                 </div>
-
-                <div class="p-6 overflow-y-auto flex-grow">
-                    <div id="admin-products" class="admin-pane space-y-5"></div>
-                    <div id="admin-fillings" class="admin-pane hidden space-y-5"></div>
-                    <div id="admin-reviews" class="admin-pane hidden space-y-5"></div>
+                <div class="p-5 overflow-y-auto flex-grow">
+                    <div id="admin-products" class="admin-pane space-y-4"></div>
+                    <div id="admin-fillings" class="admin-pane hidden space-y-4"></div>
+                    <div id="admin-reviews" class="admin-pane hidden space-y-4"></div>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        // ================= ДАННЫЕ =================
         let MACARON_FLAVORS = [
             "Бабл-гам", "Черника", "Клубничный йогурт", "Шоколад",
             "Фисташка", "Малина", "Смородина", "Сливочный с клубникой", "Манго-маракуя"
@@ -946,30 +880,30 @@
         const MINI_CAKE_FIGURES = ["Дед Мороз", "Ёлка", "Подарок", "Мандарин", "Зайчик", "Шишка"];
 
         let catalogData = [
-            { id: 1, name: "Муссовый торт", category: "Муссовые десерты", occasions: ["holiday"], isCustomCake: true, price: 3300, weight: "от 1,2 кг", image: "img/mousse-cake1.jpeg", singlePhoto: true, optionLabel: "Начинка", flavors: CAKE_FILLING_NAMES, designs: CAKE_COLORS, variants: [{ label: "1,2 кг (6–8 порций)", price: 3300 }, { label: "1,7 кг (10–12 порций)", price: 4200 }], shortDesc: "Авторский многослойный муссовый торт ручной работы. Выберите вес, начинку, оттенок и при желании прикрепите свой референс декора.", composition: "Многослойный муссовый торт ручной работы. Предоплата 50%." },
-            { id: 2, name: "Муссовый бенто-торт", category: "Муссовые десерты", occasions: ["holiday", "tea"], isCustomCake: true, price: 1500, weight: "500–600 г", image: "img/mousse-bento.jpg", singlePhoto: true, optionLabel: "Начинка", flavors: CAKE_FILLING_NAMES, designs: CAKE_COLORS, shortDesc: "Компактный муссовый бенто-торт на 2–4 порции с выбором начинки, цвета и декора по фото.", composition: "Муссовый бенто-торт 500–600 г. Предоплата 50%." },
-            { id: 3, name: "Муссовые пирожные (НГ 2026)", category: "Новогодняя коллекция 2026", occasions: ["tea", "holiday"], isMiniBoxSlots: true, badge: "НГ 2026", price: 1300, weight: "от 3 шт.", image: "img/minis.jpeg", singlePhoto: true, optionLabel: "Начинка", flavors: CAKE_FILLING_NAMES, figureLabel: "Фигура", figures: MINI_CAKE_FIGURES, variants: [{ label: "3 шт.", count: 3, price: 1300 }, { label: "6 шт.", count: 6, price: 2400 }], shortDesc: "Новогодняя линейка муссовых пирожных в коробках на 3 или 6 штук — выберите фигуру и начинку для каждого пирожного.", composition: "Муссовые пирожные ручной работы (НГ 2026). Предоплата 50%." },
-            { id: 4, name: "Макаронс классические", category: "Макаронс и рулеты", occasions: ["tea"], price: 140, weight: "1 шт. (от 3 шт.)", image: "img/macarons-plain.jpg", hoverImage: "img/macarons-plain-2.jpg", optionLabel: "Вкус", flavors: MACARON_FLAVORS, shortDesc: "Французские миндальные макаронс без декора. Минимальный заказ — от 3 шт.", composition: "Миндальная мука, сахарная пудра, белок, начинка по выбору." },
-            { id: 5, name: "Макаронс с оформлением", category: "Макаронс и рулеты", occasions: ["tea", "holiday"], price: 160, weight: "1 шт. (от 160 ₽)", image: "img/macarons-decor.jpg", hoverImage: "img/macarons-decor-2.jpg", optionLabel: "Вкус", flavors: MACARON_FLAVORS, shortDesc: "Макаронс с праздничным оформлением (цена от 160 ₽ за 1 шт. в зависимости от декора).", composition: "Миндальная мука, сахарная пудра, белок, авторский декор." },
-            { id: 6, name: "Меренговый рулет", category: "Макаронс и рулеты", occasions: ["tea", "holiday", "pp"], badge: "Есть ПП-вкусы", price: 1800, weight: "1 рулет", image: "img/meringue-roll.jpg", hoverImage: "img/meringue-roll-cut.jpg", optionLabel: "Вкус рулета", flavors: MERINGUE_ROLL_FLAVORS, shortDesc: "Воздушный меренговый рулет с выбором вкуса, включая менее сладкие ПП-варианты с манго и малиной.", composition: "Меренга, нежный крем и начинка выбранного вкуса (включая ПП с манго и ПП с малиной)." },
-            { id: 7, name: "Новогодний торт «Венок»", category: "Новогодняя коллекция 2026", occasions: ["holiday"], isCustomCake: true, badge: "НГ 2026", price: 5100, weight: "1,7 кг", image: "img/holiday-box.jpeg", singlePhoto: true, optionLabel: "Начинка", flavors: CAKE_FILLING_NAMES, designs: CAKE_COLORS, shortDesc: "Праздничный торт «Венок» весом 1,7 кг с выбором фирменной начинки и цвета акцентов.", composition: "Праздничный муссовый торт «Венок» (1,7 кг). Предоплата 50%." },
-            { id: 8, name: "Торт «Дед Мороз»", category: "Новогодняя коллекция 2026", occasions: ["holiday"], isCustomCake: true, badge: "НГ 2026", price: 3900, weight: "1 шт.", image: "img/mousse-cake.jpg", singlePhoto: true, optionLabel: "Начинка", flavors: CAKE_FILLING_NAMES, designs: CAKE_COLORS, shortDesc: "Новогодний торт «Дед Мороз» с выбором фирменной начинки.", composition: "Новогодний торт «Дед Мороз». Предоплата 50%." },
-            { id: 9, name: "Тарт лимонный", category: "Тарты", occasions: ["tea"], price: 390, weight: "1 шт.", image: "img/tart-lemon.jpg", hoverImage: "img/tart-lemon-cut.jpg", shortDesc: "Песочный тарт с освежающей лимонной начинкой с лёгкой кислинкой.", composition: "Песочное тесто, лимонный курд, сливочное масло, сахар, яйцо, мука." },
-            { id: 10, name: "Тарт ягодный", category: "Тарты", occasions: ["tea"], price: 390, weight: "1 шт.", image: "img/tart-berry.png", hoverImage: "img/tart-berry-cut.jpg", shortDesc: "Песочный тарт с нежным кремом и свежими ягодами.", composition: "Песочное тесто, сливочный крем, ягодные компоненты." },
-            { id: 11, name: "Тарт манго-маракуйя", category: "Тарты", occasions: ["tea"], price: 390, weight: "1 шт.", image: "img/tart-mango.jpg", hoverImage: "img/tart-mango-cut.jpg", shortDesc: "Тропический тарт с ярким пюре манго и маракуйи.", composition: "Песочное тесто, пюре манго и маракуйи, нежный крем." },
-            { id: 12, name: "Дубайский тарт", category: "Тарты", occasions: ["tea", "holiday"], price: 580, weight: "1 шт.", image: "img/tart-dubai.jpg", hoverImage: "img/tart-dubai-cut.jpg", shortDesc: "Авторский тарт в дубайском стиле с хрустящим тестом катаифи и фисташковой пастой.", composition: "Песочная основа, шоколад, фисташковая начинка, хрустящий слой." },
-            { id: 13, name: "Тарт йогуртовый", category: "Тарты", occasions: ["tea"], price: 390, weight: "1 шт.", image: "img/tart-yoqurt.jpeg", hoverImage: "img/tart-yoqurt-cut.jpeg", shortDesc: "Нежный песочный тарт с лёгким йогуртовым кремом.", composition: "Песочное тесто, йогуртовый крем, свежие акценты." },
-            { id: 14, name: "Тарт карамельный", category: "Тарты", occasions: ["tea", "holiday"], price: 410, weight: "1 шт.", image: "img/tart22.jpg", hoverImage: "img/tart22-cut.jpg", shortDesc: "Песочный тарт с тягучей домашней карамелью и бархатным кремом.", composition: "Песочное тесто, сливочная карамель, нежный крем." },
-            { id: 15, name: "Тарт яблочно-карамельный", category: "Тарты", occasions: ["tea", "holiday"], price: 410, weight: "1 шт.", image: "img/tart-caramel.jpeg", hoverImage: "img/tart-caramel-cut.jpeg", shortDesc: "Пряное яблоко с домашней карамелью в хрустящей песочной корзинке.", composition: "Песочное тесто, томлёные яблоки, домашняя карамель." },
-            { id: 16, name: "Тарт рафаэло", category: "Тарты", occasions: ["tea", "holiday"], price: 430, weight: "1 шт.", image: "img/tart-24.jpeg", hoverImage: "img/tart-24-cut.jpeg", shortDesc: "Кокосово-миндальный тарт в стиле Рафаэлло с хрустящей крошкой и нежным кремом.", composition: "Песочное тесто, кокосовый крем, миндаль, белый шоколад." },
-            { id: 17, name: "Тарт грушевый", category: "Тарты", occasions: ["tea"], price: 400, weight: "1 шт.", image: "img/tart-23.jpeg", hoverImage: "img/tart-23-cut.jpeg", shortDesc: "Ароматный тарт с сочной грушей и деликатной кремовой основой.", composition: "Песочное тесто, грушевая прослойка, ванильно-сливочный крем." }
+            { id: 1, name: "Муссовый торт", category: "Муссовые десерты", occasions: ["holiday"], isCustomCake: true, price: 3300, weight: "от 1,2 кг", image: "img/mousse-cake1.jpeg", singlePhoto: true, optionLabel: "Начинка", flavors: CAKE_FILLING_NAMES, designs: CAKE_COLORS, variants: [{ label: "1,2 кг (6–8 порций)", price: 3300 }, { label: "1,7 кг (10–12 порций)", price: 4200 }], shortDesc: "Авторский многослойный муссовый торт ручной работы.", composition: "Многослойный муссовый торт ручной работы. Предоплата 50%." },
+            { id: 2, name: "Муссовый бенто-торт", category: "Муссовые десерты", occasions: ["holiday", "tea"], isCustomCake: true, price: 1500, weight: "500–600 г", image: "img/mousse-bento.jpg", singlePhoto: true, optionLabel: "Начинка", flavors: CAKE_FILLING_NAMES, designs: CAKE_COLORS, shortDesc: "Компактный муссовый бенто-торт на 2–4 порции.", composition: "Муссовый бенто-торт 500–600 г. Предоплата 50%." },
+            { id: 3, name: "Муссовые пирожные (НГ 2026)", category: "Новогодняя коллекция 2026", occasions: ["tea", "holiday"], isMiniBoxSlots: true, badge: "НГ 2026", price: 1300, weight: "от 3 шт.", image: "img/minis.jpeg", singlePhoto: true, optionLabel: "Начинка", flavors: CAKE_FILLING_NAMES, figureLabel: "Фигура", figures: MINI_CAKE_FIGURES, variants: [{ label: "3 шт.", count: 3, price: 1300 }, { label: "6 шт.", count: 6, price: 2400 }], shortDesc: "Новогодняя линейка муссовых пирожных в коробках на 3 или 6 штук.", composition: "Муссовые пирожные ручной работы (НГ 2026). Предоплата 50%." },
+            { id: 4, name: "Макаронс классические", category: "Макаронс и рулеты", occasions: ["tea"], price: 140, weight: "1 шт.", image: "img/macarons-plain.jpg", hoverImage: "img/macarons-plain-2.jpg", optionLabel: "Вкус", flavors: MACARON_FLAVORS, shortDesc: "Французские миндальные макаронс без декора.", composition: "Миндальная мука, сахарная пудра, белок, начинка по выбору." },
+            { id: 5, name: "Макаронс с оформлением", category: "Макаронс и рулеты", occasions: ["tea", "holiday"], price: 160, weight: "1 шт.", image: "img/macarons-decor.jpg", hoverImage: "img/macarons-decor-2.jpg", optionLabel: "Вкус", flavors: MACARON_FLAVORS, shortDesc: "Макаронс с праздничным оформлением.", composition: "Миндальная мука, сахарная пудра, белок, авторский декор." },
+            { id: 6, name: "Меренговый рулет", category: "Макаронс и рулеты", occasions: ["tea", "holiday", "pp"], badge: "ПП-вкусы", price: 1800, weight: "1 рулет", image: "img/meringue-roll.jpg", hoverImage: "img/meringue-roll-cut.jpg", optionLabel: "Вкус рулета", flavors: MERINGUE_ROLL_FLAVORS, shortDesc: "Воздушный меренговый рулет с выбором вкуса.", composition: "Меренга, нежный крем и начинка выбранного вкуса." },
+            { id: 7, name: "Новогодний торт «Венок»", category: "Новогодняя коллекция 2026", occasions: ["holiday"], isCustomCake: true, badge: "НГ 2026", price: 5100, weight: "1,7 кг", image: "img/holiday-box.jpeg", singlePhoto: true, optionLabel: "Начинка", flavors: CAKE_FILLING_NAMES, designs: CAKE_COLORS, shortDesc: "Праздничный торт «Венок» весом 1,7 кг.", composition: "Праздничный муссовый торт «Венок» (1,7 кг)." },
+            { id: 8, name: "Торт «Дед Мороз»", category: "Новогодняя коллекция 2026", occasions: ["holiday"], isCustomCake: true, badge: "НГ 2026", price: 3900, weight: "1 шт.", image: "img/mousse-cake.jpg", singlePhoto: true, optionLabel: "Начинка", flavors: CAKE_FILLING_NAMES, designs: CAKE_COLORS, shortDesc: "Новогодний торт «Дед Мороз».", composition: "Новогодний торт «Дед Мороз»." },
+            { id: 9, name: "Тарт лимонный", category: "Тарты", occasions: ["tea"], price: 390, weight: "1 шт.", image: "img/tart-lemon.jpg", hoverImage: "img/tart-lemon-cut.jpg", shortDesc: "Песочный тарт с освежающей лимонной начинкой.", composition: "Песочное тесто, лимонный курд." },
+            { id: 10, name: "Тарт ягодный", category: "Тарты", occasions: ["tea"], price: 390, weight: "1 шт.", image: "img/tart-berry.png", hoverImage: "img/tart-berry-cut.jpg", shortDesc: "Песочный тарт с нежным кремом и ягодами.", composition: "Песочное тесто, сливочный крем, ягоды." },
+            { id: 11, name: "Тарт манго-маракуйя", category: "Тарты", occasions: ["tea"], price: 390, weight: "1 шт.", image: "img/tart-mango.jpg", hoverImage: "img/tart-mango-cut.jpg", shortDesc: "Тропический тарт с манго и маракуйей.", composition: "Песочное тесто, пюре манго и маракуйи." },
+            { id: 12, name: "Дубайский тарт", category: "Тарты", occasions: ["tea", "holiday"], price: 580, weight: "1 шт.", image: "img/tart-dubai.jpg", hoverImage: "img/tart-dubai-cut.jpg", shortDesc: "Тарт в дубайском стиле с катаифи и фисташкой.", composition: "Песочная основа, шоколад, фисташковая начинка." },
+            { id: 13, name: "Тарт йогуртовый", category: "Тарты", occasions: ["tea"], price: 390, weight: "1 шт.", image: "img/tart-yoqurt.jpeg", hoverImage: "img/tart-yoqurt-cut.jpeg", shortDesc: "Нежный песочный тарт с йогуртовым кремом.", composition: "Песочное тесто, йогуртовый крем." },
+            { id: 14, name: "Тарт карамельный", category: "Тарты", occasions: ["tea", "holiday"], price: 410, weight: "1 шт.", image: "img/tart22.jpg", hoverImage: "img/tart22-cut.jpg", shortDesc: "Песочный тарт с домашней карамелью.", composition: "Песочное тесто, сливочная карамель." },
+            { id: 15, name: "Тарт яблочно-карамельный", category: "Тарты", occasions: ["tea", "holiday"], price: 410, weight: "1 шт.", image: "img/tart-caramel.jpeg", hoverImage: "img/tart-caramel-cut.jpeg", shortDesc: "Яблоко с карамелью в песочной корзинке.", composition: "Песочное тесто, яблоки, карамель." },
+            { id: 16, name: "Тарт рафаэло", category: "Тарты", occasions: ["tea", "holiday"], price: 430, weight: "1 шт.", image: "img/tart-24.jpeg", hoverImage: "img/tart-24-cut.jpeg", shortDesc: "Кокосово-миндальный тарт в стиле Рафаэлло.", composition: "Песочное тесто, кокосовый крем, миндаль." },
+            { id: 17, name: "Тарт грушевый", category: "Тарты", occasions: ["tea"], price: 400, weight: "1 шт.", image: "img/tart-23.jpeg", hoverImage: "img/tart-23-cut.jpeg", shortDesc: "Ароматный тарт с сочной грушей.", composition: "Песочное тесто, грушевая прослойка." }
         ];
 
         let reviewsData = JSON.parse(localStorage.getItem('raymousse_reviews') || 'null') || [
             { name: 'Саргылана Николаева', text: '«Брали лимонный и ягодный тарты — песочная основа хрустящая, начинка нежная и свежая.»', source: '2ГИС • Покровск', rating: 5 },
             { name: 'Айталина Петрова', text: '«Муссовый торт на юбилей — гости просили визитку кондитерской. Очень нежный и не приторный.»', source: 'WhatsApp', rating: 5 },
-            { name: 'Михаил Слепцов', text: '«Заказывал бокс тартов в Якутск. Привезли вовремя, всё аккуратно упаковано, ленточка — приятная деталь.»', source: '2ГИС • Якутск', rating: 5 },
-            { name: 'Туйаара Егорова', text: '«ПП-рулет с малиной — идеально для тех, кто следит за сахаром. Вкус не страдает совсем.»', source: 'Instagram', rating: 4 }
+            { name: 'Михаил Слепцов', text: '«Заказывал бокс тартов в Якутск. Привезли вовремя, всё аккуратно упаковано.»', source: '2ГИС • Якутск', rating: 5 },
+            { name: 'Туйаара Егорова', text: '«ПП-рулет с малиной — идеально для тех, кто следит за сахаром.»', source: 'Instagram', rating: 4 }
         ];
 
         let activeCategory = 'Все';
@@ -994,7 +928,7 @@
                 }
                 const savedCatalog = localStorage.getItem('raymousse_catalog');
                 if (savedCatalog) catalogData = JSON.parse(savedCatalog);
-            } catch (e) { console.warn('Ошибка загрузки данных админки', e); }
+            } catch (e) {}
         }
 
         let toastTimer = null;
@@ -1043,9 +977,9 @@
             const box = document.getElementById('auth-header-btn');
             if (!box) return;
             if (activeAccount) {
-                box.innerHTML = `<button type="button" onclick="openAuthModal()" title="Аккаунт: ${activeAccount.name}" class="inline-flex items-center space-x-2 px-3.5 h-10 rounded-full bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm transition-colors"><i class="fa-regular fa-user text-xs"></i><span class="hidden sm:inline max-w-[100px] truncate">${activeAccount.name}</span></button>`;
+                box.innerHTML = `<button type="button" onclick="openAuthModal()" title="Аккаунт: ${activeAccount.name}" class="inline-flex items-center space-x-1.5 px-2.5 sm:px-3.5 h-8 sm:h-10 rounded-full bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm transition-colors"><i class="fa-regular fa-user text-[11px] sm:text-xs"></i><span class="hidden sm:inline max-w-[100px] truncate">${activeAccount.name}</span></button>`;
             } else {
-                box.innerHTML = `<button type="button" onclick="openAuthModal()" title="Вход и регистрация" class="inline-flex items-center space-x-2 px-3.5 h-10 rounded-full bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm transition-colors"><i class="fa-regular fa-user text-xs"></i><span class="hidden sm:inline">Войти</span></button>`;
+                box.innerHTML = `<button type="button" onclick="openAuthModal()" title="Вход и регистрация" class="inline-flex items-center space-x-1.5 px-2.5 sm:px-3.5 h-8 sm:h-10 rounded-full bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm transition-colors"><i class="fa-regular fa-user text-[11px] sm:text-xs"></i><span class="hidden sm:inline">Войти</span></button>`;
             }
         }
 
@@ -1089,7 +1023,7 @@
             localStorage.setItem('raymousse_registered_users', JSON.stringify(registeredUsers));
             activeAccount = { name: user.name, contact: user.contact };
             localStorage.setItem('raymousse_active_account', JSON.stringify(activeAccount));
-            e.target.reset(); renderAuthHeader(); closeAuthModal(); showToast(`Добро пожаловать, ${user.name}! Аккаунт создан.`);
+            e.target.reset(); renderAuthHeader(); closeAuthModal(); showToast(`Добро пожаловать, ${user.name}!`);
         }
         function handleAuthLogin(e) {
             e.preventDefault();
@@ -1120,14 +1054,14 @@
         }
         function setBrightnessMode(mode) {
             document.body.classList.toggle('brightness-dark', mode === 'dark');
-            showToast(mode === 'dark' ? 'Включён тёмный режим яркости' : 'Включён светлый режим яркости');
+            showToast(mode === 'dark' ? 'Тёмный режим' : 'Светлый режим');
         }
         function toggleHighContrast() { document.body.classList.toggle('high-contrast'); showToast('Контрастность переключена'); }
         function resetAccessibility() {
             document.documentElement.classList.remove('font-normal-mode', 'font-large-mode', 'font-xlarge-mode');
             document.documentElement.classList.add('font-normal-mode');
             document.body.classList.remove('high-contrast', 'brightness-dark');
-            showToast('Настройки доступности сброшены');
+            showToast('Настройки сброшены');
         }
 
         function selectFlavor(event, itemId, flavor) {
@@ -1167,11 +1101,6 @@
             if (!item || !item.isMiniBoxSlots) return;
             syncMiniBoxSlots(item);
             if (miniBoxSlots[itemId][slotIndex]) miniBoxSlots[itemId][slotIndex][field] = value;
-            if (field === 'flavor') {
-                const fillingInfo = CAKE_FILLINGS.find(f => f.name === value);
-                const modalCompEl = document.getElementById(`modal-comp-${itemId}`);
-                if (fillingInfo && modalCompEl) modalCompEl.textContent = `Пирожное №${slotIndex + 1} — «${fillingInfo.name}»: ${fillingInfo.desc}.`;
-            }
         }
 
         function setCategoryFilter(category) {
@@ -1188,8 +1117,8 @@
             activeOccasion = (activeOccasion === occasion && occasion !== 'all') ? 'all' : occasion;
             document.querySelectorAll('.occ-btn').forEach(btn => {
                 btn.className = btn.dataset.occasion === activeOccasion
-                    ? "occ-btn px-4 py-1.5 rounded-full text-sm sm:text-base bg-raywine text-raycream border border-raywine transition-all"
-                    : "occ-btn px-4 py-1.5 rounded-full text-sm sm:text-base surface-alt text-theme-main border border-raygold/40 hover:border-raywine transition-all";
+                    ? "occ-btn px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-xs sm:text-base bg-raywine text-raycream border border-raywine transition-all"
+                    : "occ-btn px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-xs sm:text-base surface-alt text-theme-main border border-raygold/40 hover:border-raywine transition-all";
             });
             renderCatalog();
         }
@@ -1205,25 +1134,23 @@
             if (sortBy === 'price-asc') filtered.sort((a, b) => a.displayPrice - b.displayPrice);
             if (sortBy === 'price-desc') filtered.sort((a, b) => b.displayPrice - a.displayPrice);
             if (filtered.length === 0) {
-                grid.innerHTML = `<div class="col-span-full text-center py-12 space-y-2"><p class="font-serif text-2xl text-theme-main">По выбранным фильтрам пока нет позиций</p><button type="button" onclick="setCategoryFilter('Все'); toggleOccasionFilter('all');" class="text-sm underline text-rayrosedark hover:text-theme-main">Сбросить фильтры</button></div>`;
+                grid.innerHTML = `<div class="col-span-full text-center py-10 space-y-2"><p class="font-serif text-xl text-theme-main">Нет позиций</p><button type="button" onclick="setCategoryFilter('Все'); toggleOccasionFilter('all');" class="text-sm underline text-rayrosedark">Сбросить</button></div>`;
                 return;
             }
             grid.innerHTML = '';
             filtered.forEach(item => {
                 const hasSecondPhoto = !item.singlePhoto && item.hoverImage;
                 const hasOptions = Boolean(item.isCustomCake || item.isMiniBoxSlots || (item.flavors && item.flavors.length) || (item.variants && item.variants.length));
-                let buttonText = 'Выбрать вкус';
-                if (item.isCustomCake) buttonText = 'Выбрать вес и цвет';
-                if (item.isMiniBoxSlots) buttonText = 'Выбрать фигуры и вкусы';
+                const buttonText = hasOptions ? 'Выбрать' : 'В корзину';
                 const imageMarkup = hasSecondPhoto
-                    ? `<img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover transition-opacity duration-500 ease-out group-hover:opacity-0"><img src="${item.hoverImage}" alt="${item.name}" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-0 scale-105 transition-all duration-500 ease-out group-hover:opacity-100 group-hover:scale-100">`
-                    : `<img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105">`;
+                    ? `<img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover transition-opacity duration-500 ease-out sm:group-hover:opacity-0"><img src="${item.hoverImage}" alt="${item.name}" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-0 scale-105 transition-all duration-500 ease-out sm:group-hover:opacity-100 sm:group-hover:scale-100">`
+                    : `<img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover transition-transform duration-500 ease-out sm:group-hover:scale-105">`;
                 const actionBtnMarkup = hasOptions
-                    ? `<button type="button" onclick="event.stopPropagation(); openProductModal(${item.id});" class="absolute left-3.5 right-3.5 bottom-3.5 z-20 h-11 px-4 bg-[#181515]/95 hover:bg-raywine text-white flex items-center justify-between text-[15px] tracking-wide opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-lg"><span>${buttonText}</span><i class="fa-solid fa-sliders text-xs opacity-90"></i></button>`
-                    : `<button type="button" onclick="event.stopPropagation(); addToCart(${item.id});" class="absolute left-3.5 right-3.5 bottom-3.5 z-20 h-11 px-4 bg-[#181515]/95 hover:bg-raywine text-white flex items-center justify-between text-[15px] tracking-wide opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-lg"><span>В корзину</span><i class="fa-solid fa-bag-shopping text-sm opacity-90"></i></button>`;
+                    ? `<button type="button" onclick="event.stopPropagation(); openProductModal(${item.id});" class="absolute left-2 right-2 bottom-2 z-20 h-8 sm:h-10 px-2.5 sm:px-4 bg-[#181515]/90 hover:bg-raywine text-white flex items-center justify-between text-[11px] sm:text-[14px] tracking-wide opacity-100 sm:opacity-0 sm:translate-y-2 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 transition-all duration-300"><span>${buttonText}</span><i class="fa-solid fa-sliders text-[10px] sm:text-xs"></i></button>`
+                    : `<button type="button" onclick="event.stopPropagation(); addToCart(${item.id});" class="absolute left-2 right-2 bottom-2 z-20 h-8 sm:h-10 px-2.5 sm:px-4 bg-[#181515]/90 hover:bg-raywine text-white flex items-center justify-between text-[11px] sm:text-[14px] tracking-wide opacity-100 sm:opacity-0 sm:translate-y-2 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 transition-all duration-300"><span>${buttonText}</span><i class="fa-solid fa-bag-shopping text-[10px] sm:text-xs"></i></button>`;
                 const card = document.createElement('article');
                 card.className = "group flex flex-col items-center text-center";
-                card.innerHTML = `<div onclick="openProductModal(${item.id})" class="relative w-full aspect-[4/4.3] bg-[#F5EFE6] overflow-hidden cursor-pointer">${item.badge ? `<span class="absolute top-3.5 left-1/2 -translate-x-1/2 z-20 px-3 py-0.5 bg-[#EFE5D1] text-[#5C4348] italic text-[14px] tracking-wide shadow-2xs pointer-events-none">${item.badge}</span>` : ''}${imageMarkup}${actionBtnMarkup}</div><div class="pt-4 px-2 w-full space-y-1"><h3 onclick="openProductModal(${item.id})" class="text-[20px] sm:text-[22px] text-theme-main font-normal cursor-pointer hover:text-rayrosedark transition-colors leading-snug">${item.name}</h3><div class="text-[17px] text-theme-muted">${item.displayPrice} ₽ <span class="text-[14px] opacity-75">• ${item.displayWeight}</span></div></div>`;
+                card.innerHTML = `<div onclick="openProductModal(${item.id})" class="relative w-full aspect-square bg-[#F5EFE6] overflow-hidden cursor-pointer rounded-lg">${item.badge ? `<span class="absolute top-2 left-1/2 -translate-x-1/2 z-20 px-2 py-0.5 bg-[#EFE5D1]/95 text-[#5C4348] italic text-[10px] sm:text-[13px] whitespace-nowrap pointer-events-none">${item.badge}</span>` : ''}${imageMarkup}${actionBtnMarkup}</div><div class="pt-2 px-1 w-full space-y-0.5"><h3 onclick="openProductModal(${item.id})" class="text-[14px] sm:text-[20px] text-theme-main font-normal cursor-pointer hover:text-rayrosedark transition-colors leading-tight line-clamp-2">${item.name}</h3><div class="text-[12px] sm:text-[16px] text-theme-muted">${item.displayPrice} ₽ <span class="text-[10px] sm:text-[13px] opacity-75">• ${item.displayWeight}</span></div></div>`;
                 grid.appendChild(card);
             });
         }
@@ -1235,7 +1162,7 @@
             reader.onload = function(e) {
                 uploadedCakeRefs[itemId] = { name: file.name, dataUrl: e.target.result };
                 openProductModal(itemId);
-                showToast('Фото-референс декора прикреплено');
+                showToast('Фото-референс прикреплено');
             };
             reader.readAsDataURL(file);
         }
@@ -1247,27 +1174,25 @@
             const active = getActivePriceAndWeight(item);
             let stepNumber = 1;
             const variantsModalHtml = (item.variants && item.variants.length > 0)
-                ? `<div class="space-y-2"><div class="text-xs font-semibold text-theme-main uppercase tracking-wider">${stepNumber++}. Вес / формат:</div><div class="flex flex-wrap gap-2">${item.variants.map(v => `<button type="button" onclick="selectVariant(event, ${item.id}, '${v.label}')" class="px-3.5 py-2 rounded-xl text-xs transition-all ${selectedVariants[item.id] === v.label ? 'font-semibold bg-raywine text-raycream shadow-xs' : 'surface-main text-theme-main border border-raygold/40 hover:border-raywine'}">${v.label} — ${v.price} ₽</button>`).join('')}</div></div>` : '';
+                ? `<div class="space-y-2"><div class="text-xs font-semibold text-theme-main uppercase tracking-wider">${stepNumber++}. Вес / формат:</div><div class="flex flex-wrap gap-2">${item.variants.map(v => `<button type="button" onclick="selectVariant(event, ${item.id}, '${v.label}')" class="px-3 py-2 rounded-xl text-xs transition-all ${selectedVariants[item.id] === v.label ? 'font-semibold bg-raywine text-raycream' : 'surface-main text-theme-main border border-raygold/40'}">${v.label} — ${v.price} ₽</button>`).join('')}</div></div>` : '';
             let middleOptionsHtml = '', currentComposition = item.composition;
             if (item.isMiniBoxSlots) {
                 syncMiniBoxSlots(item);
                 const slots = miniBoxSlots[item.id];
-                const firstFilling = CAKE_FILLINGS.find(f => f.name === slots[0].flavor);
-                currentComposition = firstFilling ? `Пирожное №1 — «${firstFilling.name}»: ${firstFilling.desc}.` : item.composition;
-                middleOptionsHtml = `<div class="space-y-2.5"><div class="text-xs font-semibold text-theme-main uppercase tracking-wider">${stepNumber++}. Выберите фигуру и начинку для каждого пирожного в коробке:</div><div class="space-y-2 max-h-60 overflow-y-auto pr-1">${slots.map((slot, idx) => `<div class="p-3 rounded-xl surface-alt laduree-frame grid grid-cols-1 sm:grid-cols-12 gap-2 items-center"><div class="sm:col-span-3 text-xs font-semibold text-theme-main">Пирожное №${idx + 1}</div><div class="sm:col-span-4"><select onchange="updateMiniBoxSlot(${item.id}, ${idx}, 'figure', this.value)" class="w-full px-2.5 py-1.5 rounded-lg surface-main border border-raygold/45 text-xs text-theme-main">${MINI_CAKE_FIGURES.map(fig => `<option value="${fig}" ${slot.figure === fig ? 'selected' : ''}>${fig}</option>`).join('')}</select></div><div class="sm:col-span-5"><select onchange="updateMiniBoxSlot(${item.id}, ${idx}, 'flavor', this.value)" class="w-full px-2.5 py-1.5 rounded-lg surface-main border border-raygold/45 text-xs text-theme-main">${CAKE_FILLING_NAMES.map(fl => `<option value="${fl}" ${slot.flavor === fl ? 'selected' : ''}>${fl}</option>`).join('')}</select></div></div>`).join('')}</div></div>`;
+                middleOptionsHtml = `<div class="space-y-2"><div class="text-xs font-semibold text-theme-main uppercase tracking-wider">${stepNumber++}. Фигуры и начинки:</div><div class="space-y-2 max-h-56 overflow-y-auto pr-1">${slots.map((slot, idx) => `<div class="p-2.5 rounded-xl surface-alt laduree-frame grid grid-cols-1 sm:grid-cols-12 gap-2 items-center"><div class="sm:col-span-3 text-xs font-semibold text-theme-main">№${idx + 1}</div><div class="sm:col-span-4"><select onchange="updateMiniBoxSlot(${item.id}, ${idx}, 'figure', this.value)" class="w-full px-2 py-1.5 rounded-lg surface-main border border-raygold/45 text-xs text-theme-main">${MINI_CAKE_FIGURES.map(fig => `<option value="${fig}" ${slot.figure === fig ? 'selected' : ''}>${fig}</option>`).join('')}</select></div><div class="sm:col-span-5"><select onchange="updateMiniBoxSlot(${item.id}, ${idx}, 'flavor', this.value)" class="w-full px-2 py-1.5 rounded-lg surface-main border border-raygold/45 text-xs text-theme-main">${CAKE_FILLING_NAMES.map(fl => `<option value="${fl}" ${slot.flavor === fl ? 'selected' : ''}>${fl}</option>`).join('')}</select></div></div>`).join('')}</div></div>`;
             } else if (item.flavors && item.flavors.length > 0) {
                 const currentFlavor = selectedFlavors[item.id] || item.flavors[0];
                 const fillingObj = CAKE_FILLINGS.find(f => f.name === currentFlavor);
                 if (fillingObj) currentComposition = `Начинка «${fillingObj.name}»: ${fillingObj.desc}.`;
-                middleOptionsHtml = `<div class="space-y-2"><div class="text-xs font-semibold text-theme-main uppercase tracking-wider">${stepNumber++}. ${item.optionLabel || 'Выберите начинку'}:</div><div class="flex flex-wrap gap-1.5" id="modal-flavors-box-${item.id}">${item.flavors.map(flavor => `<button type="button" onclick="selectFlavor(event, ${item.id}, '${flavor}')" data-flavor="${flavor}" class="modal-flavor-btn px-3 py-1.5 rounded-lg text-xs transition-all ${currentFlavor === flavor ? 'font-semibold bg-raywine text-raycream' : 'surface-main text-theme-main border border-raygold/40 hover:border-raywine'}">${flavor}</button>`).join('')}</div></div>`;
+                middleOptionsHtml = `<div class="space-y-2"><div class="text-xs font-semibold text-theme-main uppercase tracking-wider">${stepNumber++}. ${item.optionLabel || 'Начинка'}:</div><div class="flex flex-wrap gap-1.5" id="modal-flavors-box-${item.id}">${item.flavors.map(flavor => `<button type="button" onclick="selectFlavor(event, ${item.id}, '${flavor}')" data-flavor="${flavor}" class="modal-flavor-btn px-3 py-1.5 rounded-lg text-xs transition-all ${currentFlavor === flavor ? 'font-semibold bg-raywine text-raycream' : 'surface-main text-theme-main border border-raygold/40'}">${flavor}</button>`).join('')}</div></div>`;
             }
             let decorBuilderHtml = '';
             if (item.isCustomCake) {
                 const uploadedRef = uploadedCakeRefs[item.id], currentNote = cakeWishNotes[item.id] || '';
-                decorBuilderHtml = `<div class="space-y-3 pt-2 border-t border-raygold/25"><div class="text-xs font-semibold text-theme-main uppercase tracking-wider">${stepNumber++}. Цвет и пожелания по декору:</div><div class="flex flex-wrap items-center gap-2"><span class="text-xs text-theme-muted">Основной оттенок:</span>${(item.designs || CAKE_COLORS).map(color => `<button type="button" onclick="selectDesign(event, ${item.id}, '${color}')" class="px-3 py-1 rounded-full text-xs border transition-all ${selectedDesigns[item.id] === color ? 'bg-raywine text-raycream border-raywine font-semibold' : 'surface-main text-theme-main border-raygold/40 hover:border-raywine'}">${color}</button>`).join('')}</div><div class="p-3 rounded-xl surface-alt laduree-frame space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><label for="cake-ref-input-${item.id}" class="inline-flex items-center space-x-2 px-3.5 py-2 rounded-lg bg-raywine text-raycream hover:bg-raychoco text-xs cursor-pointer"><i class="fa-solid fa-image"></i><span>${uploadedRef ? 'Заменить фото декора' : 'Прикрепить своё фото декора'}</span></label><input type="file" id="cake-ref-input-${item.id}" accept="image/*" onchange="handleCakePhotoUpload(event, ${item.id})" class="hidden">${uploadedRef ? `<span class="text-[11px] text-theme-main font-medium truncate max-w-[180px]">${uploadedRef.name}</span>` : `<span class="text-[11px] text-theme-muted">JPG, PNG</span>`}</div><input type="text" value="${currentNote.replace(/"/g, '&quot;')}" oninput="cakeWishNotes[${item.id}] = this.value" placeholder="Пожелания по декору или надписи..." class="w-full px-3 py-2 surface-main border border-raygold/40 rounded-lg text-xs text-theme-main"></div></div>`;
+                decorBuilderHtml = `<div class="space-y-2.5 pt-2 border-t border-raygold/25"><div class="text-xs font-semibold text-theme-main uppercase tracking-wider">${stepNumber++}. Цвет и декор:</div><div class="flex flex-wrap items-center gap-2">${(item.designs || CAKE_COLORS).map(color => `<button type="button" onclick="selectDesign(event, ${item.id}, '${color}')" class="px-3 py-1 rounded-full text-xs border transition-all ${selectedDesigns[item.id] === color ? 'bg-raywine text-raycream border-raywine font-semibold' : 'surface-main text-theme-main border-raygold/40'}">${color}</button>`).join('')}</div><div class="p-3 rounded-xl surface-alt laduree-frame space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><label for="cake-ref-input-${item.id}" class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-raywine text-raycream text-xs cursor-pointer"><i class="fa-solid fa-image"></i><span>${uploadedRef ? 'Заменить фото' : 'Фото декора'}</span></label><input type="file" id="cake-ref-input-${item.id}" accept="image/*" onchange="handleCakePhotoUpload(event, ${item.id})" class="hidden">${uploadedRef ? `<span class="text-[11px] truncate max-w-[160px]">${uploadedRef.name}</span>` : ''}</div><input type="text" value="${currentNote.replace(/"/g, '"')}" oninput="cakeWishNotes[${item.id}] = this.value" placeholder="Пожелания по декору..." class="w-full px-3 py-2 surface-main border border-raygold/40 rounded-lg text-xs text-theme-main"></div></div>`;
             }
             const modalPreviewImg = (item.isCustomCake && uploadedCakeRefs[item.id]) ? uploadedCakeRefs[item.id].dataUrl : item.image;
-            document.getElementById('product-modal-body').innerHTML = `<div class="grid grid-cols-1 md:grid-cols-12"><div class="md:col-span-5 h-64 md:h-full surface-alt relative"><img src="${modalPreviewImg}" alt="${item.name}" class="w-full h-full object-cover"></div><div class="md:col-span-7 p-6 sm:p-7 space-y-4"><div><span class="text-[11px] uppercase tracking-[0.2em] text-rayrosedark font-semibold">${item.category}</span><h2 class="font-serif text-2xl sm:text-3xl text-theme-main leading-tight mt-0.5">${item.name}</h2><p class="text-xs text-theme-muted leading-relaxed mt-1">${item.shortDesc}</p></div>${variantsModalHtml}${middleOptionsHtml}<div class="surface-alt p-3.5 rounded-xl laduree-frame text-xs space-y-1"><p><strong class="text-theme-main">Состав выбранной начинки:</strong> <span id="modal-comp-${item.id}" class="text-theme-muted">${currentComposition}</span></p></div>${decorBuilderHtml}<div class="flex items-center justify-between pt-3 border-t border-raygold/25"><div><span class="text-[11px] uppercase tracking-wider text-theme-muted block">Итого • ${active.weight}</span><span class="font-serif text-2xl font-bold text-theme-main">${active.price} ₽</span></div><button type="button" onclick="addConfiguredItemToCart(${item.id}); closeProductModal();" class="px-6 py-3.5 bg-raywine text-raycream hover:bg-raychoco text-xs uppercase tracking-wider font-semibold rounded-xl shadow">В корзину</button></div></div></div>`;
+            document.getElementById('product-modal-body').innerHTML = `<div class="grid grid-cols-1 md:grid-cols-12"><div class="md:col-span-5 h-52 md:h-full surface-alt relative"><img src="${modalPreviewImg}" alt="${item.name}" class="w-full h-full object-cover"></div><div class="md:col-span-7 p-4 sm:p-7 space-y-3.5"><div><span class="text-[11px] uppercase tracking-[0.2em] text-rayrosedark font-semibold">${item.category}</span><h2 class="font-serif text-2xl sm:text-3xl text-theme-main leading-tight mt-0.5">${item.name}</h2><p class="text-xs text-theme-muted leading-relaxed mt-1">${item.shortDesc}</p></div>${variantsModalHtml}${middleOptionsHtml}<div class="surface-alt p-3 rounded-xl laduree-frame text-xs"><strong class="text-theme-main">Состав:</strong> <span id="modal-comp-${item.id}" class="text-theme-muted">${currentComposition}</span></div>${decorBuilderHtml}<div class="flex items-center justify-between pt-3 border-t border-raygold/25"><div><span class="text-[11px] text-theme-muted block">${active.weight}</span><span class="font-serif text-2xl font-bold text-theme-main">${active.price} ₽</span></div><button type="button" onclick="addConfiguredItemToCart(${item.id}); closeProductModal();" class="px-5 py-3 bg-raywine text-raycream hover:bg-raychoco text-xs uppercase tracking-wider font-semibold rounded-xl shadow">В корзину</button></div></div></div>`;
             const m = document.getElementById('product-modal'); m.classList.remove('hidden'); m.classList.add('flex');
         }
         function closeProductModal() { document.getElementById('product-modal').classList.add('hidden'); document.getElementById('product-modal').classList.remove('flex'); }
@@ -1285,7 +1210,7 @@
                 const existing = cart.find(c => c.cartKey === cartKey);
                 if (existing) existing.qty += 1;
                 else cart.push({ ...item, cartKey, name: `${item.name} (${details})`, price, weight, image: item.image, qty: 1 });
-                updateCartBadge(); showToast(`«${item.name}» добавлено в корзину`); return;
+                updateCartBadge(); showToast(`«${item.name}» добавлено`); return;
             }
             const chosenFlavor = (item.flavors && item.flavors.length > 0) ? selectedFlavors[id] : null;
             const chosenColor = (item.isCustomCake && selectedDesigns[id]) ? `цвет: ${selectedDesigns[id]}` : null;
@@ -1297,7 +1222,7 @@
             const existing = cart.find(c => c.cartKey === cartKey);
             if (existing) existing.qty += 1;
             else cart.push({ ...item, cartKey, name: details ? `${item.name} (${details})` : item.name, price, weight, image: previewImage, qty: 1 });
-            updateCartBadge(); showToast(`«${item.name}» добавлено в корзину`);
+            updateCartBadge(); showToast(`«${item.name}» добавлено`);
         }
         function addToCart(id) { addConfiguredItemToCart(id); }
 
@@ -1323,13 +1248,13 @@
             }
             checkoutBlock.classList.remove('hidden');
             list.innerHTML = cart.map((item, idx) => `
-                <div class="flex items-center justify-between gap-3 surface-alt p-3.5 rounded-xl laduree-frame">
-                    <img src="${item.image}" alt="${item.name}" class="w-14 h-14 rounded-lg object-cover flex-shrink-0">
+                <div class="flex items-center justify-between gap-3 surface-alt p-3 rounded-xl laduree-frame">
+                    <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-lg object-cover flex-shrink-0">
                     <div class="flex-grow min-w-0">
                         <h4 class="font-serif text-sm text-theme-main leading-snug">${item.name}</h4>
                         <span class="text-xs text-theme-muted">${item.price} ₽ × ${item.qty}</span>
                     </div>
-                    <div class="flex items-center space-x-2">
+                    <div class="flex items-center space-x-1.5">
                         <button type="button" onclick="changeCartQty(${idx}, -1)" class="w-6 h-6 rounded surface-card text-xs font-bold">-</button>
                         <span class="text-xs font-semibold text-theme-main">${item.qty}</span>
                         <button type="button" onclick="changeCartQty(${idx}, 1)" class="w-6 h-6 rounded surface-card text-xs font-bold">+</button>
@@ -1347,117 +1272,71 @@
             renderCart();
         }
 
-        // ================= ЛОГИКА ОПЛАТЫ И ПРЕДОПЛАТЫ 50% =================
-        function getSelectedPayMethod() {
-            return document.querySelector('input[name="payMethod"]:checked')?.value || 'СБП';
-        }
-
+        function getSelectedPayMethod() { return document.querySelector('input[name="payMethod"]:checked')?.value || 'СБП'; }
         function toggleReceiptField() {
             const method = getSelectedPayMethod();
-            const receiptField = document.getElementById('receipt-field');
-            const sbpBox = document.getElementById('sbp-info-box');
-            if (receiptField) receiptField.classList.toggle('hidden', method !== 'Перевод / карта');
-            if (sbpBox) sbpBox.classList.toggle('hidden', method !== 'СБП');
+            document.getElementById('receipt-field')?.classList.toggle('hidden', method !== 'Перевод / карта');
+            document.getElementById('sbp-info-box')?.classList.toggle('hidden', method !== 'СБП');
         }
-
         function handleReceiptChange(e) {
             const file = e.target.files?.[0];
             const nameEl = document.getElementById('receipt-name');
-            if (nameEl) nameEl.textContent = file ? `Чек прикреплён: ${file.name}` : 'Файл не выбран';
+            if (nameEl) nameEl.textContent = file ? `Чек: ${file.name}` : 'Файл не выбран';
         }
-
         function updateCartTotals() {
             const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-            const methodSelect = document.getElementById('delivery-method');
-            const method = methodSelect ? methodSelect.value : 'pickup_bulvar';
-            const addrWrap = document.getElementById('delivery-address-wrap');
-            if (addrWrap) addrWrap.classList.toggle('hidden', method === 'pickup_bulvar');
-
-            const deliveryLabel = (subtotal > 0 && method !== 'pickup_bulvar') ? 'Уточняется при заказе' : 'Бесплатно';
+            const method = document.getElementById('delivery-method')?.value || 'pickup_bulvar';
+            document.getElementById('delivery-address-wrap')?.classList.toggle('hidden', method === 'pickup_bulvar');
             const prepayment = Math.round(subtotal * 0.5);
-            const remaining = subtotal - prepayment;
-
             document.getElementById('subtotal-amount').textContent = `${subtotal} ₽`;
-            document.getElementById('delivery-amount').textContent = deliveryLabel;
+            document.getElementById('delivery-amount').textContent = (subtotal > 0 && method !== 'pickup_bulvar') ? 'Уточняется' : 'Бесплатно';
             document.getElementById('prepayment-amount').textContent = `${prepayment} ₽`;
-            document.getElementById('remaining-amount').textContent = `${remaining} ₽`;
+            document.getElementById('remaining-amount').textContent = `${subtotal - prepayment} ₽`;
             document.getElementById('total-amount').textContent = `${subtotal} ₽`;
         }
-
         function getPickupTimeLabel(hoursAhead = 3) {
             const now = new Date();
             now.setHours(now.getHours() + hoursAhead);
-            const hh = String(now.getHours()).padStart(2, '0');
-            const mm = String(now.getMinutes()).padStart(2, '0');
-            return `${hh}:${mm}`;
+            return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
         }
-
         let statusTimer = null;
         function placeOrder() {
-            if (cart.length === 0) return showToast('Добавьте десерты в корзину');
+            if (cart.length === 0) return showToast('Корзина пуста');
             const name = document.getElementById('checkout-name').value.trim();
             const phone = document.getElementById('checkout-phone').value.trim();
             if (!name || !phone) return showToast('Укажите имя и телефон');
-
             const payMethod = getSelectedPayMethod();
-            const receiptInput = document.getElementById('receipt-input');
-            if (payMethod === 'Перевод / карта' && !receiptInput?.files?.length) {
-                return showToast('Прикрепите чек перевода перед отправкой');
-            }
-
+            if (payMethod === 'Перевод / карта' && !document.getElementById('receipt-input')?.files?.length) return showToast('Прикрепите чек перевода');
             const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
             const prepayment = Math.round(subtotal * 0.5);
             const deliveryMethod = document.getElementById('delivery-method').value;
             const orderNum = 'RM-' + Math.floor(1000 + Math.random() * 9000);
+            cart = []; updateCartBadge(); closeCart();
 
-            // Очищаем корзину и закрываем шторку
-            cart = [];
-            updateCartBadge();
-            closeCart();
-
-            // Открываем окно статуса
             const modal = document.getElementById('order-status-modal');
-            const badge = document.getElementById('order-modal-badge');
-            const icon = document.getElementById('order-modal-icon');
-            const title = document.getElementById('order-modal-title');
-            const text = document.getElementById('order-modal-text');
-            const pickup = document.getElementById('order-modal-pickup');
-
-            badge.textContent = `Заказ ${orderNum} • Проверка`;
-            icon.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
-            icon.className = 'w-14 h-14 mx-auto rounded-full bg-raycream2 text-raywine flex items-center justify-center text-2xl';
-            title.textContent = 'Заявка отправлена, ждите ответ';
-            text.textContent = payMethod === 'Перевод / карта'
-                ? `${name}, чек получен. Проверяем поступление предоплаты ${prepayment} ₽...`
-                : `${name}, заявка на предоплату ${prepayment} ₽ через СБП отправлена. Проверяем платёж...`;
-            pickup.classList.add('hidden');
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            document.getElementById('order-modal-badge').textContent = `Заказ ${orderNum} • Проверка`;
+            document.getElementById('order-modal-icon').innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+            document.getElementById('order-modal-title').textContent = 'Заявка отправлена';
+            document.getElementById('order-modal-text').textContent = `${name}, проверяем предоплату ${prepayment} ₽ (${payMethod})...`;
+            document.getElementById('order-modal-pickup').classList.add('hidden');
+            modal.classList.remove('hidden'); modal.classList.add('flex');
 
             clearTimeout(statusTimer);
             statusTimer = setTimeout(() => {
                 const readyTime = getPickupTimeLabel(3);
-                badge.textContent = `Заказ ${orderNum} • Подтверждено`;
-                icon.innerHTML = '<i class="fa-solid fa-check"></i>';
-                icon.className = 'w-14 h-14 mx-auto rounded-full bg-[#e9f3ea] text-[#1f4d28] flex items-center justify-center text-2xl';
-                title.textContent = 'Оплата прошла успешно!';
-                text.textContent = `Предоплата ${prepayment} ₽ (${payMethod}) принята. Остаток 50% можно внести при получении.`;
+                document.getElementById('order-modal-badge').textContent = `Заказ ${orderNum} • Подтверждено`;
+                document.getElementById('order-modal-icon').innerHTML = '<i class="fa-solid fa-check"></i>';
+                document.getElementById('order-modal-title').textContent = 'Оплата прошла успешно!';
+                document.getElementById('order-modal-text').textContent = `Предоплата ${prepayment} ₽ принята.`;
+                const pickup = document.getElementById('order-modal-pickup');
                 pickup.classList.remove('hidden');
                 pickup.textContent = deliveryMethod === 'pickup_bulvar'
-                    ? `Можете приходить за заказом сегодня к ${readyTime} по адресу: ул. Бр. Ксенофонтовых, 23 («Бульвар»).`
-                    : `Заказ передан в работу. Ориентировочная готовность к отправке — сегодня к ${readyTime}.`;
-            }, 2200);
+                    ? `Забрать можно к ${readyTime}: ул. Бр. Ксенофонтовых, 23 («Бульвар»).`
+                    : `Готовность к отправке — к ${readyTime}.`;
+            }, 2000);
         }
+        function closeOrderStatusModal() { clearTimeout(statusTimer); const m = document.getElementById('order-status-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
-        function closeOrderStatusModal() {
-            clearTimeout(statusTimer);
-            const modal = document.getElementById('order-status-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        // ================= ПОИСК И ОБРАТНАЯ СВЯЗЬ =================
         function toggleSearchOverlay() {
             const el = document.getElementById('search-overlay');
             el.classList.toggle('hidden'); el.classList.toggle('flex');
@@ -1466,19 +1345,16 @@
         function handleSearch(query) {
             ensureCustomSelections();
             const q = query.toLowerCase().trim();
-            const matches = catalogData.filter(item =>
-                item.name.toLowerCase().includes(q) || item.category.toLowerCase().includes(q) ||
-                item.shortDesc.toLowerCase().includes(q) || (item.flavors && item.flavors.some(f => f.toLowerCase().includes(q)))
-            );
+            const matches = catalogData.filter(item => item.name.toLowerCase().includes(q) || item.category.toLowerCase().includes(q));
             document.getElementById('search-results').innerHTML = matches.map(item => {
                 const active = getActivePriceAndWeight(item);
-                return `<div onclick="toggleSearchOverlay(); openProductModal(${item.id});" class="flex items-center justify-between p-3 surface-alt hover:opacity-90 rounded-xl cursor-pointer border laduree-frame"><div><div class="font-serif text-sm text-theme-main">${item.name}</div><div class="text-[11px] text-theme-muted">${item.category} • ${active.weight}</div></div><span class="font-serif font-semibold text-sm text-theme-main">${active.price} ₽</span></div>`;
+                return `<div onclick="toggleSearchOverlay(); openProductModal(${item.id});" class="flex items-center justify-between p-3 surface-alt rounded-xl cursor-pointer border laduree-frame"><div><div class="font-serif text-sm text-theme-main">${item.name}</div><div class="text-[11px] text-theme-muted">${active.weight}</div></div><span class="font-serif font-semibold text-sm text-theme-main">${active.price} ₽</span></div>`;
             }).join('');
         }
-        function submitCallback(e) { e.preventDefault(); e.target.reset(); showToast('Заявка на звонок принята — скоро свяжемся!'); }
+        function submitCallback(e) { e.preventDefault(); e.target.reset(); showToast('Заявка принята!'); }
 
         // ================= КОНСТРУКТОР БОКСОВ =================
-        const BOX_PACKAGE_PRICE = 150, BOX_RIBBON_PRICE = 0;
+        const BOX_PACKAGE_PRICE = 150;
         const RIBBON_COLORS = [
             { id: 'wine', name: 'Винная (Raywine)', hex: '#4A1E26', light: '#7A3542' },
             { id: 'rose', name: 'Пыльно-розовая', hex: '#D896A4', light: '#EBB7C2' },
@@ -1488,28 +1364,28 @@
         ];
         const BOX_TART_ITEMS = [
             { id: 'tart-1', name: 'Дубайский тарт', price: 580, image: 'img/tart1.png' },
-            { id: 'tart-2', name: 'Тарт яблочно-карамельный', price: 410, image: 'img/tart2.png' },
-            { id: 'tart-3', name: 'Тарт рафаэло', price: 430, image: 'img/tart3.png' },
-            { id: 'tart-4', name: 'Тарт лимонный', price: 390, image: 'img/tart4.png' },
-            { id: 'tart-5', name: 'Тарт манго-маракуйя', price: 390, image: 'img/tart5.png' },
-            { id: 'tart-6', name: 'Тарт грушевый', price: 400, image: 'img/tart6.png' },
-            { id: 'tart-7', name: 'Тарт ягодный', price: 390, image: 'img/tart7.png' }
+            { id: 'tart-2', name: 'Яблочно-карамельный', price: 410, image: 'img/tart2.png' },
+            { id: 'tart-3', name: 'Рафаэло', price: 430, image: 'img/tart3.png' },
+            { id: 'tart-4', name: 'Лимонный', price: 390, image: 'img/tart4.png' },
+            { id: 'tart-5', name: 'Манго-маракуйя', price: 390, image: 'img/tart5.png' },
+            { id: 'tart-6', name: 'Грушевый', price: 400, image: 'img/tart6.png' },
+            { id: 'tart-7', name: 'Ягодный', price: 390, image: 'img/tart7.png' }
         ];
         const BOX_MACARON_ITEMS = [
-            { id: 'bubblegum', name: 'Бабл-гам', price: 140, image: 'img/ms7.jpg', color: '#F2A6C0' },
-            { id: 'blueberry', name: 'Черника', price: 140, image: 'img/ms3.jpg', color: '#8E84B8' },
-            { id: 'strawberry', name: 'Клубничный йогурт', price: 140, image: 'img/ms6.jpg', color: '#E88A9B' },
-            { id: 'chocolate', name: 'Шоколад', price: 140, image: 'img/ms4.jpg', color: '#6E473B' },
-            { id: 'pistachio', name: 'Фисташка', price: 140, image: 'img/ms5.jpg', color: '#A9BE7B' },
-            { id: 'raspberry', name: 'Малина', price: 140, image: 'img/ms1.jpg', color: '#C84B6B' },
-            { id: 'currant', name: 'Смородина', price: 140, image: 'img/ms2.jpg', color: '#7D4E8D' },
-            { id: 'cream-strawberry', name: 'Сливочный с клубникой', price: 140, image: 'img/ms9.jpg', color: '#F3B6C2' },
-            { id: 'mango-passion', name: 'Манго-маракуя', price: 140, image: 'img/ms8.jpg', color: '#F4B852' }
+            { id: 'bubblegum', name: 'Бабл-гам', price: 140, image: 'img/ms7.jpg' },
+            { id: 'blueberry', name: 'Черника', price: 140, image: 'img/ms3.jpg' },
+            { id: 'strawberry', name: 'Клубничный йогурт', price: 140, image: 'img/ms6.jpg' },
+            { id: 'chocolate', name: 'Шоколад', price: 140, image: 'img/ms4.jpg' },
+            { id: 'pistachio', name: 'Фисташка', price: 140, image: 'img/ms5.jpg' },
+            { id: 'raspberry', name: 'Малина', price: 140, image: 'img/ms1.jpg' },
+            { id: 'currant', name: 'Смородина', price: 140, image: 'img/ms2.jpg' },
+            { id: 'cream-strawberry', name: 'Сливочный с клубникой', price: 140, image: 'img/ms9.jpg' },
+            { id: 'mango-passion', name: 'Манго-маракуя', price: 140, image: 'img/ms8.jpg' }
         ];
         const BOX_CONFIGS = {
-            'tarts-3': { mode: 'slots', capacity: 3, title: 'БОКС ТАРТОВ НА 3 ЯЧЕЙКИ', subtitle: 'Нажмите на ячейку в коробке и выберите тарт', items: BOX_TART_ITEMS },
-            'tarts-6': { mode: 'slots', capacity: 6, title: 'БОКС ТАРТОВ НА 6 ЯЧЕЕК', subtitle: 'Индивидуальный набор из 6 тартов в коробке с разделителями', items: BOX_TART_ITEMS },
-            'macarons-6': { mode: 'slots', capacity: 6, title: 'ПЕНАЛ МАКАРОНС НА 6 ШТУК', subtitle: 'Нажмите на круглую ячейку в коробке и выберите вкус макаронс', items: BOX_MACARON_ITEMS }
+            'tarts-3': { capacity: 3, title: 'БОКС ТАРТОВ НА 3 ЯЧЕЙКИ', subtitle: 'Нажмите на ячейку и выберите тарт', items: BOX_TART_ITEMS },
+            'tarts-6': { capacity: 6, title: 'БОКС ТАРТОВ НА 6 ЯЧЕЕК', subtitle: 'Набор из 6 тартов в коробке с разделителями', items: BOX_TART_ITEMS },
+            'macarons-6': { capacity: 6, title: 'ПЕНАЛ МАКАРОНС НА 6 ШТУК', subtitle: 'Нажмите на ячейку и выберите вкус макаронс', items: BOX_MACARON_ITEMS }
         };
         let currentBoxType = 'tarts-3', activeSlotIndex = 0, boxHasRibbon = false, selectedRibbonColor = RIBBON_COLORS[0], mixClickCounter = 0;
         let boxSlotsState = { 'tarts-3': [null, null, null], 'tarts-6': [null, null, null, null, null, null], 'macarons-6': [null, null, null, null, null, null] };
@@ -1518,8 +1394,8 @@
             currentBoxType = type; activeSlotIndex = 0;
             document.querySelectorAll('.box-type-btn').forEach(btn => {
                 btn.className = btn.dataset.boxType === type
-                    ? 'box-type-btn px-5 py-2.5 border border-raywine bg-raywine text-raycream text-base sm:text-lg tracking-wide transition-all'
-                    : 'box-type-btn px-5 py-2.5 border border-raygold/50 surface-card text-theme-main text-base sm:text-lg tracking-wide hover:border-raywine transition-all';
+                    ? 'box-type-btn px-3 py-1.5 sm:px-5 sm:py-2.5 border border-raywine bg-raywine text-raycream text-xs sm:text-lg tracking-wide transition-all'
+                    : 'box-type-btn px-3 py-1.5 sm:px-5 sm:py-2.5 border border-raygold/50 surface-card text-theme-main text-xs sm:text-lg tracking-wide hover:border-raywine transition-all';
             });
             renderBoxBuilder();
         }
@@ -1540,10 +1416,8 @@
         function autoFillMixBox() {
             const cfg = BOX_CONFIGS[currentBoxType], items = cfg.items;
             mixClickCounter += 1;
-            const nextSlots = [];
-            for (let i = 0; i < cfg.capacity; i++) nextSlots.push(items[(i + mixClickCounter) % items.length].id);
-            boxSlotsState[currentBoxType] = nextSlots;
-            renderBoxBuilder(); showToast(`Вариант микса #${mixClickCounter} собран`);
+            boxSlotsState[currentBoxType] = Array.from({ length: cfg.capacity }, (_, i) => items[(i + mixClickCounter) % items.length].id);
+            renderBoxBuilder(); showToast(`Микс #${mixClickCounter} собран`);
         }
         function clearCurrentBox() { boxSlotsState[currentBoxType] = Array(BOX_CONFIGS[currentBoxType].capacity).fill(null); activeSlotIndex = 0; renderBoxBuilder(); }
 
@@ -1561,8 +1435,7 @@
                     </linearGradient>
                 </defs>`;
 
-            let bodySvg = '';
-            let viewBox = '0 0 520 220';
+            let bodySvg = '', viewBox = '0 0 520 220';
 
             if (currentBoxType === 'tarts-3') {
                 viewBox = '0 0 520 220';
@@ -1575,9 +1448,7 @@
                             <g onclick="selectBoxSlot(${idx})" style="cursor:pointer;">
                                 <rect x="${x}" y="${y}" width="152" height="168" rx="10" fill="${isActive ? '#FAF5EE' : '#E7CCA2'}" stroke="${isActive ? '#2B1B1E' : '#9E753E'}" stroke-width="${isActive ? '2.5' : '1.2'}"/>
                                 <text x="${x + 11}" y="${y + 20}" font-size="13" font-weight="600" fill="#5C4348">№${idx + 1}</text>
-                                ${found
-                                    ? `<image href="${found.image}" x="${x + 20}" y="${y + 34}" width="112" height="112" preserveAspectRatio="xMidYMid slice"/>`
-                                    : `<text x="${x + 76}" y="${y + 92}" text-anchor="middle" font-size="14" fill="#7D5C34">+ Тарт</text>`}
+                                ${found ? `<image href="${found.image}" x="${x + 20}" y="${y + 34}" width="112" height="112" preserveAspectRatio="xMidYMid slice"/>` : `<text x="${x + 76}" y="${y + 92}" text-anchor="middle" font-size="14" fill="#7D5C34">+ Тарт</text>`}
                             </g>`;
                     }).join('')}`;
             } else if (currentBoxType === 'tarts-6') {
@@ -1591,59 +1462,35 @@
                             <g onclick="selectBoxSlot(${idx})" style="cursor:pointer;">
                                 <rect x="${x}" y="${y}" width="152" height="148" rx="10" fill="${isActive ? '#FAF5EE' : '#E7CCA2'}" stroke="${isActive ? '#2B1B1E' : '#9E753E'}" stroke-width="${isActive ? '2.5' : '1.2'}"/>
                                 <text x="${x + 11}" y="${y + 20}" font-size="13" font-weight="600" fill="#5C4348">№${idx + 1}</text>
-                                ${found
-                                    ? `<image href="${found.image}" x="${x + 28}" y="${y + 28}" width="96" height="96" preserveAspectRatio="xMidYMid slice"/>`
-                                    : `<text x="${x + 76}" y="${y + 82}" text-anchor="middle" font-size="14" fill="#7D5C34">+ Тарт</text>`}
+                                ${found ? `<image href="${found.image}" x="${x + 28}" y="${y + 28}" width="96" height="96" preserveAspectRatio="xMidYMid slice"/>` : `<text x="${x + 76}" y="${y + 82}" text-anchor="middle" font-size="14" fill="#7D5C34">+ Тарт</text>`}
                             </g>`;
                     }).join('')}`;
-            } else {
-                viewBox = '0 0 640 170';
-                bodySvg = `
-                    <rect x="8" y="8" width="624" height="154" rx="16" fill="url(#kraftOuter)"/>
-                    <rect x="24" y="22" width="592" height="126" rx="12" fill="#FBF7F0" stroke="#9E753E" stroke-width="1.5"/>
-                    ${slots.map((itemId, idx) => {
-                        const cx = 76 + idx * 97.6, found = cfg.items.find(i => i.id === itemId), isActive = idx === activeSlotIndex;
-                        return `
-                            <g onclick="selectBoxSlot(${idx})" style="cursor:pointer;">
-                                <rect x="${cx - 38}" y="46" width="76" height="78" rx="18" fill="${found ? '#FAF5EE' : '#EFE5D5'}" stroke="${isActive ? '#2B1B1E' : '#9E753E'}" stroke-width="${isActive ? '2.5' : '1.4'}"/>
-                                ${found
-                                    ? `<image href="${found.image}" x="${cx - 30}" y="54" width="60" height="62" preserveAspectRatio="xMidYMid slice"/>`
-                                    : `<text x="${cx}" y="90" text-anchor="middle" font-size="13" font-weight="600" fill="#7D5C34">${idx + 1}</text>`}
-                            </g>`;
-                    }).join('')}`;
-            }
+           } else {
+    viewBox = '0 0 640 170';
+    bodySvg = `
+        <rect x="8" y="8" width="624" height="154" rx="16" fill="url(#kraftOuter)"/>
+        <rect x="24" y="22" width="592" height="126" rx="12" fill="#FFFFFF" stroke="#9E753E" stroke-width="1.5"/>
+        ${slots.map((itemId, idx) => {
+            const cx = 76 + idx * 97.6, found = cfg.items.find(i => i.id === itemId), isActive = idx === activeSlotIndex;
+            return `
+                <g onclick="selectBoxSlot(${idx})" style="cursor:pointer;">
+                    <rect x="${cx - 38}" y="46" width="76" height="78" rx="18" fill="#FFFFFF" stroke="${isActive ? '#2B1B1E' : '#EAE4D9'}" stroke-width="${isActive ? '2.2' : '1.2'}"/>
+                    ${found
+                        ? `<image href="${found.image}" x="${cx - 30}" y="54" width="60" height="62" preserveAspectRatio="xMidYMid slice"/>`
+                        : `<text x="${cx}" y="90" text-anchor="middle" font-size="13" font-weight="600" fill="#8C7B7E">${idx + 1}</text>`}
+                </g>`;
+        }).join('')}`;
+}
 
             let ribbonSvg = '';
             if (boxHasRibbon) {
-                const cMain = selectedRibbonColor.hex;
-                const cLight = selectedRibbonColor.light;
+                const cMain = selectedRibbonColor.hex, cLight = selectedRibbonColor.light;
                 if (currentBoxType === 'tarts-3') {
-                    ribbonSvg = `
-                        <g pointer-events="none">
-                            <rect x="244" y="8" width="32" height="204" fill="${cMain}" opacity="0.92"/>
-                            <rect x="8" y="94" width="504" height="32" fill="${cMain}" opacity="0.92"/>
-                            <path d="M260 110 C225 76, 196 86, 212 110 C196 134, 225 144, 260 110 Z" fill="${cLight}" stroke="${cMain}" stroke-width="2"/>
-                            <path d="M260 110 C295 76, 324 86, 308 110 C324 134, 295 144, 260 110 Z" fill="${cLight}" stroke="${cMain}" stroke-width="2"/>
-                            <circle cx="260" cy="110" r="11" fill="${cMain}"/>
-                        </g>`;
+                    ribbonSvg = `<g pointer-events="none"><rect x="244" y="8" width="32" height="204" fill="${cMain}" opacity="0.92"/><rect x="8" y="94" width="504" height="32" fill="${cMain}" opacity="0.92"/><path d="M260 110 C225 76, 196 86, 212 110 C196 134, 225 144, 260 110 Z" fill="${cLight}" stroke="${cMain}" stroke-width="2"/><path d="M260 110 C295 76, 324 86, 308 110 C324 134, 295 144, 260 110 Z" fill="${cLight}" stroke="${cMain}" stroke-width="2"/><circle cx="260" cy="110" r="11" fill="${cMain}"/></g>`;
                 } else if (currentBoxType === 'tarts-6') {
-                    ribbonSvg = `
-                        <g pointer-events="none">
-                            <rect x="244" y="8" width="32" height="336" fill="${cMain}" opacity="0.92"/>
-                            <rect x="8" y="160" width="504" height="32" fill="${cMain}" opacity="0.92"/>
-                            <path d="M260 176 C225 142, 196 152, 212 176 C196 200, 225 210, 260 176 Z" fill="${cLight}" stroke="${cMain}" stroke-width="2"/>
-                            <path d="M260 176 C295 142, 324 152, 308 176 C324 200, 295 210, 260 176 Z" fill="${cLight}" stroke="${cMain}" stroke-width="2"/>
-                            <circle cx="260" cy="176" r="11" fill="${cMain}"/>
-                        </g>`;
+                    ribbonSvg = `<g pointer-events="none"><rect x="244" y="8" width="32" height="336" fill="${cMain}" opacity="0.92"/><rect x="8" y="160" width="504" height="32" fill="${cMain}" opacity="0.92"/><path d="M260 176 C225 142, 196 152, 212 176 C196 200, 225 210, 260 176 Z" fill="${cLight}" stroke="${cMain}" stroke-width="2"/><path d="M260 176 C295 142, 324 152, 308 176 C324 200, 295 210, 260 176 Z" fill="${cLight}" stroke="${cMain}" stroke-width="2"/><circle cx="260" cy="176" r="11" fill="${cMain}"/></g>`;
                 } else {
-                    ribbonSvg = `
-                        <g pointer-events="none">
-                            <rect x="304" y="8" width="32" height="154" fill="${cMain}" opacity="0.92"/>
-                            <rect x="8" y="70" width="624" height="30" fill="${cMain}" opacity="0.92"/>
-                            <path d="M320 85 C288 56, 262 65, 276 85 C262 105, 288 114, 320 85 Z" fill="${cLight}" stroke="${cMain}" stroke-width="2"/>
-                            <path d="M320 85 C352 56, 378 65, 364 85 C378 105, 352 114, 320 85 Z" fill="${cLight}" stroke="${cMain}" stroke-width="2"/>
-                            <circle cx="320" cy="85" r="10" fill="${cMain}"/>
-                        </g>`;
+                    ribbonSvg = `<g pointer-events="none"><rect x="304" y="8" width="32" height="154" fill="${cMain}" opacity="0.92"/><rect x="8" y="70" width="624" height="30" fill="${cMain}" opacity="0.92"/><path d="M320 85 C288 56, 262 65, 276 85 C262 105, 288 114, 320 85 Z" fill="${cLight}" stroke="${cMain}" stroke-width="2"/><path d="M320 85 C352 56, 378 65, 364 85 C378 105, 352 114, 320 85 Z" fill="${cLight}" stroke="${cMain}" stroke-width="2"/><circle cx="320" cy="85" r="10" fill="${cMain}"/></g>`;
                 }
             }
 
@@ -1654,39 +1501,29 @@
             const cfg = BOX_CONFIGS[currentBoxType], slots = boxSlotsState[currentBoxType];
             document.getElementById('box-title').textContent = cfg.title;
             document.getElementById('box-subtitle').textContent = cfg.subtitle;
-
             const ribbonToggle = document.getElementById('box-ribbon-toggle');
             if (ribbonToggle) ribbonToggle.checked = boxHasRibbon;
             document.getElementById('box-ribbon-colors-wrap')?.classList.toggle('hidden', !boxHasRibbon);
-
             const canvas = document.getElementById('box-topview-canvas');
             if (canvas) canvas.innerHTML = buildTopViewBoxSVG();
-
+            if (document.getElementById('selected-ribbon-name')) document.getElementById('selected-ribbon-name').textContent = selectedRibbonColor.name;
             const ribbonColorsBox = document.getElementById('box-ribbon-colors');
-            if (document.getElementById('selected-ribbon-name')) {
-                document.getElementById('selected-ribbon-name').textContent = selectedRibbonColor.name;
-            }
             if (ribbonColorsBox) {
-                ribbonColorsBox.innerHTML = RIBBON_COLORS.map(rc => `
-                    <button type="button" onclick="selectRibbonColor('${rc.id}')" title="${rc.name}"
-                        class="w-8 h-8 rounded-full border ${rc.id === selectedRibbonColor.id ? 'ring-2 ring-raywine ring-offset-2 scale-110' : 'border-black/20'}"
-                        style="background:${rc.hex};"></button>
-                `).join('');
+                ribbonColorsBox.innerHTML = RIBBON_COLORS.map(rc => `<button type="button" onclick="selectRibbonColor('${rc.id}')" title="${rc.name}" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border ${rc.id === selectedRibbonColor.id ? 'ring-2 ring-raywine ring-offset-2 scale-110' : 'border-black/20'}" style="background:${rc.hex};"></button>`).join('');
             }
-
             document.getElementById('box-flavors-grid').innerHTML = cfg.items.map(item => {
                 const count = slots.filter(s => s === item.id).length;
                 return `
-                    <div class="p-3.5 rounded-xl surface-alt/60 border border-raygold/25 text-center flex flex-col justify-between space-y-2.5">
-                        <button type="button" onclick="assignItemToActiveSlot('${item.id}')" class="space-y-1.5 group">
-                            <img src="${item.image}" alt="${item.name}" onerror="this.style.display='none'" class="w-16 h-16 rounded-full object-cover mx-auto">
-                            <div class="text-base sm:text-lg text-theme-main">${item.name}</div>
-                            <div class="text-sm text-theme-muted">${item.price} ₽</div>
+                    <div class="p-2 sm:p-3.5 rounded-xl surface-alt/60 border border-raygold/25 text-center flex flex-col justify-between space-y-1.5">
+                        <button type="button" onclick="assignItemToActiveSlot('${item.id}')" class="space-y-1">
+                            <img src="${item.image}" alt="${item.name}" onerror="this.style.display='none'" class="w-11 h-11 sm:w-16 sm:h-16 rounded-full object-cover mx-auto">
+                            <div class="text-xs sm:text-lg text-theme-main leading-tight line-clamp-1">${item.name}</div>
+                            <div class="text-[11px] sm:text-sm text-theme-muted">${item.price} ₽</div>
                         </button>
-                        <div class="flex items-center justify-center space-x-2.5 pt-1">
-                            <button type="button" onclick="removeOneItemFromBox('${item.id}')" class="w-7 h-7 rounded-full border border-raygold/40 text-sm">−</button>
-                            <span class="text-sm font-semibold">x${count}</span>
-                            <button type="button" onclick="assignItemToActiveSlot('${item.id}')" class="w-7 h-7 rounded-full border border-raygold/40 text-sm">+</button>
+                        <div class="flex items-center justify-center space-x-1.5">
+                            <button type="button" onclick="removeOneItemFromBox('${item.id}')" class="w-5 h-5 sm:w-7 sm:h-7 rounded-full border border-raygold/40 text-xs">−</button>
+                            <span class="text-xs sm:text-sm font-semibold">x${count}</span>
+                            <button type="button" onclick="assignItemToActiveSlot('${item.id}')" class="w-5 h-5 sm:w-7 sm:h-7 rounded-full border border-raygold/40 text-xs">+</button>
                         </div>
                     </div>`;
             }).join('');
@@ -1695,48 +1532,34 @@
             const dessertsPrice = filledItems.reduce((sum, item) => sum + item.price, 0);
             const totalPrice = dessertsPrice + BOX_PACKAGE_PRICE;
             const ribbonNote = boxHasRibbon ? ` • Ленточка: ${selectedRibbonColor.name}` : '';
-
             document.getElementById('box-progress-text').textContent = `${filledItems.length} / ${cfg.capacity}`;
             document.getElementById('box-desserts-price').textContent = `${dessertsPrice} ₽`;
             document.getElementById('box-total-price').textContent = `${totalPrice} ₽`;
             document.getElementById('box-summary-text').textContent = filledItems.length === 0
-                ? `Упаковка 150 ₽${ribbonNote}. Выберите десерты для ячеек.`
+                ? `Упаковка 150 ₽${ribbonNote}. Выберите десерты.`
                 : slots.map((id, idx) => `№${idx + 1}: ${cfg.items.find(i => i.id === id)?.name || 'пусто'}`).join(' • ') + ribbonNote;
         }
 
         function addCustomBoxToCart() {
             const cfg = BOX_CONFIGS[currentBoxType], slots = boxSlotsState[currentBoxType];
             const filledItems = slots.map(id => cfg.items.find(i => i.id === id)).filter(Boolean);
-            if (filledItems.length < cfg.capacity) {
-                return showToast(`Заполните бокс полностью (${filledItems.length} из ${cfg.capacity})`);
-            }
+            if (filledItems.length < cfg.capacity) return showToast(`Заполните бокс (${filledItems.length}/${cfg.capacity})`);
             const totalPrice = filledItems.reduce((sum, item) => sum + item.price, 0) + BOX_PACKAGE_PRICE;
             const ribbonText = boxHasRibbon ? `ленточка: ${selectedRibbonColor.name}` : 'без ленточки';
             const details = `${slots.map((id, idx) => `№${idx + 1}: ${cfg.items.find(i => i.id === id).name}`).join(', ')} • ${ribbonText}`;
             const cartKey = `custom_box_${currentBoxType}_${details}`;
             const existing = cart.find(c => c.cartKey === cartKey);
             if (existing) existing.qty += 1;
-            else {
-                cart.push({
-                    id: 0,
-                    cartKey,
-                    name: `${cfg.title} (${details})`,
-                    price: totalPrice,
-                    weight: cfg.title,
-                    image: filledItems[0].image,
-                    qty: 1
-                });
-            }
-            updateCartBadge();
-            showToast(`Бокс добавлен в корзину — ${totalPrice} ₽`);
+            else cart.push({ id: 0, cartKey, name: `${cfg.title} (${details})`, price: totalPrice, weight: cfg.title, image: filledItems[0].image, qty: 1 });
+            updateCartBadge(); showToast(`Бокс добавлен — ${totalPrice} ₽`);
         }
-        // ================= ОТЗЫВЫ =================
+
         let currentReviewIndex = 0;
         function renderReviews() {
             const track = document.getElementById('single-review-track'), dots = document.getElementById('single-review-dots'), counter = document.getElementById('single-review-counter');
             if (!track || !reviewsData.length) return;
             if (currentReviewIndex >= reviewsData.length) currentReviewIndex = 0;
-            track.innerHTML = reviewsData.map(r => `<div class="w-full flex-shrink-0"><article class="surface-alt p-6 rounded-2xl laduree-frame space-y-4"><div class="flex items-center justify-between gap-2"><h3 class="font-editorial text-2xl sm:text-3xl text-theme-main font-medium">${r.name}</h3><div class="text-raygold text-xs space-x-0.5">${Array.from({ length: 5 }).map((_, i) => `<i class="fa-solid fa-star ${i < (r.rating || 5) ? '' : 'opacity-25'}"></i>`).join('')}</div></div><p class="text-sm sm:text-base text-theme-muted leading-relaxed">${r.text}</p><div class="pt-3 border-t border-raygold/20 text-[11px] uppercase tracking-[0.18em] text-theme-muted/80">${r.source || ''}</div></article></div>`).join('');
+            track.innerHTML = reviewsData.map(r => `<div class="w-full flex-shrink-0"><article class="surface-alt p-5 sm:p-6 rounded-2xl laduree-frame space-y-3"><div class="flex items-center justify-between gap-2"><h3 class="font-editorial text-xl sm:text-3xl text-theme-main font-medium">${r.name}</h3><div class="text-raygold text-xs space-x-0.5">${Array.from({ length: 5 }).map((_, i) => `<i class="fa-solid fa-star ${i < (r.rating || 5) ? '' : 'opacity-25'}"></i>`).join('')}</div></div><p class="text-sm text-theme-muted leading-relaxed">${r.text}</p><div class="pt-2 border-t border-raygold/20 text-[11px] uppercase tracking-[0.18em] text-theme-muted/80">${r.source || ''}</div></article></div>`).join('');
             if (dots) dots.innerHTML = reviewsData.map((_, i) => `<button type="button" onclick="goToReview(${i})" class="w-2 h-2 rounded-full transition-all ${i === currentReviewIndex ? 'bg-raywine w-5' : 'bg-raygold/50'}"></button>`).join('');
             if (counter) counter.textContent = `${currentReviewIndex + 1} / ${reviewsData.length}`;
             track.style.transform = `translateX(-${currentReviewIndex * 100}%)`;
@@ -1744,7 +1567,6 @@
         function goToReview(idx) { currentReviewIndex = idx; renderReviews(); }
         setInterval(() => { if (reviewsData.length) { currentReviewIndex = (currentReviewIndex + 1) % reviewsData.length; renderReviews(); } }, 6000);
 
-        // ================= АДМИН-ПАНЕЛЬ =================
         const ADMIN_PASSWORD = 'raymousse';
         function openAdmin() {
             const m = document.getElementById('admin-modal'); m.classList.remove('hidden'); m.classList.add('flex');
@@ -1756,19 +1578,18 @@
         function closeAdmin() { document.getElementById('admin-modal').classList.add('hidden'); document.getElementById('admin-modal').classList.remove('flex'); }
         function adminLogin() {
             if (document.getElementById('admin-pass').value !== ADMIN_PASSWORD) return showToast('Неверный пароль');
-            sessionStorage.setItem('raymousse_admin', '1'); document.getElementById('admin-pass').value = ''; openAdmin(); adminTab('products'); showToast('Добро пожаловать в админ-панель');
+            sessionStorage.setItem('raymousse_admin', '1'); document.getElementById('admin-pass').value = ''; openAdmin(); adminTab('products');
         }
         function adminTab(tab) {
             document.querySelectorAll('.admin-tab').forEach(b => { const active = b.dataset.atab === tab; b.classList.toggle('border-raywine', active); b.classList.toggle('text-theme-main', active); });
             document.querySelectorAll('.admin-pane').forEach(p => p.classList.add('hidden'));
             document.getElementById('admin-' + tab).classList.remove('hidden');
-            if (tab === 'products') document.getElementById('admin-products').innerHTML = `<p class="text-sm text-theme-muted">Товаров в каталоге: ${catalogData.length}</p>`;
+            if (tab === 'products') document.getElementById('admin-products').innerHTML = `<p class="text-sm text-theme-muted">Товаров: ${catalogData.length}</p>`;
             if (tab === 'fillings') document.getElementById('admin-fillings').innerHTML = `<p class="text-sm text-theme-muted">Начинок: ${CAKE_FILLINGS.length}</p>`;
             if (tab === 'reviews') document.getElementById('admin-reviews').innerHTML = `<p class="text-sm text-theme-muted">Отзывов: ${reviewsData.length}</p>`;
         }
-        function adminResetAll() { if (!confirm('Сбросить все изменения админки?')) return; localStorage.removeItem('raymousse_catalog'); localStorage.removeItem('raymousse_fillings'); localStorage.removeItem('raymousse_reviews'); location.reload(); }
+        function adminResetAll() { if (!confirm('Сбросить изменения?')) return; localStorage.removeItem('raymousse_catalog'); localStorage.removeItem('raymousse_fillings'); localStorage.removeItem('raymousse_reviews'); location.reload(); }
 
-        // ================= ИНИЦИАЛИЗАЦИЯ =================
         loadAdminData();
         ensureCustomSelections();
         renderAuthHeader();
